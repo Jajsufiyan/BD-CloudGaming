@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="CloudPlay BD — a cloud gaming service prototype.">
+  <title>CloudPlay BD | Play Anywhere</title>
+  <style>
+    :root{--bg:#080d1b;--panel:#111a30;--panel2:#172442;--text:#f5f7ff;--muted:#aab8d4;--cyan:#56ddff;--purple:#8b7cff;--line:#263553}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#080d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:1.25rem;letter-spacing:-.04em}.brand span{color:var(--cyan)}
+    nav{display:flex;gap:24px;color:var(--muted);font-size:.94rem}nav a:hover{color:var(--cyan)}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;background:linear-gradient(110deg,var(--cyan),#8c9cff);color:#07101f;font-weight:800;border:0;cursor:pointer}
+    .button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero{padding:94px 0 78px;background:radial-gradient(ellipse at 75% 20%,#253d70 0,transparent 42%),radial-gradient(ellipse at 15% 70%,#192650 0,transparent 45%)}
+    .eyebrow{display:inline-block;color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+    h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.06em;max-width:800px;margin:18px 0}
+    h1 span{background:linear-gradient(90deg,var(--cyan),#a99aff);background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.13rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .notice{margin-top:26px;padding:13px 16px;border:1px solid #645b2c;background:#2a2514;color:#f5dfa0;border-radius:12px;max-width:760px;font-size:.9rem}
+    section{padding:76px 0}.section-head{text-align:center;margin:0 auto 36px;max-width:650px}.section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:8px 0}.section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}
+    .game-icon{font-size:2rem}.card h3{margin:12px 0 5px}.card p{color:var(--muted);margin:0}
+    .price{font-size:2rem;font-weight:900;color:var(--cyan);margin:14px 0}.price small{font-size:.85rem;color:var(--muted);font-weight:500}
+    .featured{outline:2px solid #667cff;position:relative}.tag{font-size:.72rem;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-num{width:36px;height:36px;border-radius:11px;background:#253b67;color:var(--cyan);display:grid;place-items:center;font-weight:900}
+    .cta{background:linear-gradient(120deg,#172a50,#171d3c);border:1px solid var(--line);border-radius:24px;padding:42px;text-align:center}
+    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:760px){nav{gap:12px;font-size:.82rem}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.grid,.steps{grid-template-columns:1fr}.hero{padding:68px 0 56px}section{padding:56px 0}.cta{padding:28px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">🎮 <span>CloudPlay</span> BD</a>
+    <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">A cloud gaming project from Bangladesh</span>
+      <h1>Your games.<br><span>Your screen. Anywhere.</span></h1>
+      <p class="lead">Discover the CloudPlay BD experience. We're building a simple way to stream games from a gaming PC to your phone or computer.</p>
+      <div class="actions"><a class="button" href="#how">See how it works</a><a class="button secondary" href="#games">Explore games</a></div>
+      <div class="notice"><strong>Prototype notice:</strong> CloudPlay BD is currently in testing. Game streaming, bookings and payments are not active yet. Listed games and prices are examples only.</div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Game library</span><h2>What would you play?</h2><p>These are games requested for the CloudPlay BD catalogue. They are wishlist listings only; a title will be playable only after we confirm lawful access, install it, and test that the server can run and stream it.</p></div>
+      <div class="grid">
+        <article class="card"><div class="game-icon">🚕</div><h3>Grand Theft Auto: Vice City</h3><p>Open-world action adventure.</p><span class="tag">Requested game</span></article>
+        <article class="card"><div class="game-icon">🚘</div><h3>Grand Theft Auto: San Andreas</h3><p>Open-world action adventure.</p><span class="tag">Requested game</span></article>
+        <article class="card"><div class="game-icon">🎯</div><h3>Far Cry 4</h3><p>Open-world first-person action.</p><span class="tag">Requested game</span></article>
+        <article class="card"><div class="game-icon">⚔️</div><h3>God of War</h3><p>Original Greek-mythology action adventure.</p><span class="tag">Requested game</span></article>
+        <article class="card"><div class="game-icon">🛡️</div><h3>God of War II</h3><p>Mythological action adventure.</p><span class="tag">Requested game</span></article>
+        <article class="card"><div class="game-icon">🌊</div><h3>God of War: Chains of Olympus</h3><p>Portable God of War adventure.</p><span class="tag">Requested game</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Getting started</span><h2>How cloud gaming works</h2><p>A game runs on a host PC. The video is streamed to your device, while your controls are sent back to the PC.</p></div>
+      <div class="steps">
+        <article class="card"><div class="step-num">1</div><h3>Choose a game</h3><p>Browse the games that are actually available for a session.</p></article>
+        <article class="card"><div class="step-num">2</div><h3>Connect your device</h3><p>Use a supported streaming app and a stable internet connection.</p></article>
+        <article class="card"><div class="step-num">3</div><h3>Start playing</h3><p>Play remotely while the host PC runs the game.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Coming later</span><h2>Simple session plans</h2><p>Sample prices for planning only. No purchase or booking can be made through this demo website.</p></div>
+      <div class="grid">
+        <article class="card"><span class="tag">Starter</span><h3>15 minutes</h3><div class="price">৳10</div><p>Example session price.</p></article>
+        <article class="card featured"><span class="tag">Popular example</span><h3>30 minutes</h3><div class="price">৳20</div><p>Example session price.</p></article>
+        <article class="card"><span class="tag">Long play</span><h3>1 hour</h3><div class="price">৳35</div><p>Example session price.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap"><div class="cta">
+      <span class="eyebrow">Stay tuned</span><h2>CloudPlay BD is in development.</h2>
+      <p class="muted">Want to know when testing begins? Contact details will be added here before launch.</p>
+      <a class="button" href="mailto:your-email@example.com?subject=CloudPlay%20BD%20enquiry">Email us</a>
+      <p class="muted" style="font-size:.8rem;margin-bottom:0">Replace the placeholder email address in index.html before publishing.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> CloudPlay BD</span><span>Independent cloud gaming prototype · Bangladesh</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
