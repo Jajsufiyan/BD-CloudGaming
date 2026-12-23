@@ -1,184 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CloudPlay BD — Play Anywhere</title>
-<style>
-:root{--bg:#070914;--panel:rgba(18,24,45,.78);--panel2:#111a31;--text:#f7f8ff;--muted:#9ba8c7;--blue:#786bff;--cyan:#32e6d2;--pink:#ff5fc8;--line:rgba(151,169,220,.17);--green:#40e0a0;--red:#ff7187}
-*{box-sizing:border-box}
-body{margin:0;color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070914;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 10% 10%,rgba(95,75,255,.22),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(25,216,208,.14),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(255,67,179,.10),transparent 38%),#070914}
-body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
-.wrap{max-width:1180px;margin:auto;padding:22px 26px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:7px 0 24px;border-bottom:1px solid var(--line)}
-.brand{font-weight:950;font-size:24px;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}
-.brand:before{content:"";width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--pink));box-shadow:0 0 24px #6d6cff66}
-.brand span{color:var(--cyan)}
-.pill{font-size:11px;color:#c9d5f5;border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:7px 12px;letter-spacing:.5px}
-.hero{padding:58px 0 30px;position:relative}
-.hero:after{content:"";position:absolute;right:4%;top:36px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(80,222,220,.18),rgba(120,107,255,.08) 45%,transparent 70%);filter:blur(5px);pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}
-.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.hero h1{font-size:clamp(38px,6vw,66px);line-height:.99;letter-spacing:-2.8px;margin:17px 0 17px;max-width:760px;font-weight:950}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a89dff,var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:610px;margin:0;font-size:16px}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin:22px 0}
-.panel{background:linear-gradient(145deg,rgba(24,32,59,.88),rgba(12,17,34,.88));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 22px 70px #0005,inset 0 1px #ffffff09;backdrop-filter:blur(16px)}
-.panel h2{margin:0 0 5px;font-size:20px;letter-spacing:-.4px}
-.muted{color:var(--muted)}.small{font-size:13px}
-.field{display:grid;gap:7px;margin:13px 0}
-.field label{font-size:12px;color:#c6d1ef;font-weight:700;letter-spacing:.3px}
-.field input{width:100%;background:#080e20;border:1px solid #303b60;border-radius:12px;padding:13px 14px;color:white;font:inherit;outline:none;transition:.2s}
-.field input:focus{border-color:#8c83ff;box-shadow:0 0 0 3px #786bff24}
-button{border:0;border-radius:12px;padding:12px 17px;font:800 13px system-ui;cursor:pointer;color:white;background:linear-gradient(105deg,#7168ff,#9a65ff 58%,#d65ccf);box-shadow:0 8px 24px #756bff35;transition:transform .18s,filter .18s,box-shadow .18s}
-button:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 28px #756bff55}
-button:active{transform:translateY(0)}
-button.secondary{background:linear-gradient(110deg,#153b4a,#214d62);border:1px solid #317987;box-shadow:0 7px 22px #21c9c033}
-button.ghost{background:#ffffff08;border:1px solid var(--line);color:#dce5ff;box-shadow:none}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.hidden{display:none!important}
-.package{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(110deg,#171d3b,#102b3b);border:1px solid #5364a0;border-radius:17px;padding:18px;margin:17px 0;position:relative;overflow:hidden}
-.package:after{content:"";position:absolute;width:150px;height:150px;right:55px;top:-95px;border-radius:50%;background:#a17aff33;filter:blur(20px)}
-.price{font-size:36px;font-weight:950;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#73eee0);background-clip:text;-webkit-background-clip:text;color:transparent}
-.price small{font-size:13px;color:#aebbd7;font-weight:600;letter-spacing:0}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}
-.game{background:linear-gradient(145deg,#17213b,#0d1428);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.2s}
-.game:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--pink));opacity:.8}
-.game:hover{transform:translateY(-4px);border-color:#6573b4;box-shadow:0 15px 35px #0005}
-.game strong{font-size:15px;position:relative}
-.game .muted{font-size:11px;position:relative}
-.game button{margin-top:13px;width:100%;position:relative}
-.timer{font-size:56px;font-weight:950;letter-spacing:1px;margin:12px 0 3px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#fff,#6fe8dc);background-clip:text;-webkit-background-clip:text;color:transparent}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:1px;font-weight:800}
-.dot{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor}
-.notice{border:1px solid #65552f;background:linear-gradient(110deg,#332a1b,#28231d);color:#f4dca2;padding:12px 14px;border-radius:13px;font-size:12px;margin-top:16px}
-#authPanel{max-width:590px;margin:10px auto 30px}
-#appPanel>.panel{margin-bottom:18px}
-.userline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.footer{color:#69799c;text-align:center;font-size:11px;padding:35px 0 18px;border-top:1px solid var(--line);margin-top:25px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}.panel{padding:19px}.hero{padding:42px 0 24px}.hero:after{right:-60px;opacity:.6}}
-@media(max-width:430px){.games{grid-template-columns:1fr}.timer{font-size:46px}.hero h1{letter-spacing:-1.8px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1d">
+  <title>CloudPlay BD | Play Without Limits</title>
+  <style>
+    :root{--bg:#080c19;--panel:#111a31;--panel2:#172442;--text:#f4f7ff;--muted:#9ba9c7;--cyan:#55e5ff;--purple:#8b6cff;--pink:#f05aa8;--line:#293653}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25205a 0,transparent 35%),radial-gradient(ellipse at 0% 35%,#102e4b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+    .wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.3px}.brand span{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.93rem}
+    .hero{padding:65px 0 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a18aff,var(--pink));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:600px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 19px;background:linear-gradient(100deg,#5b7cff,#9a62ff);color:white;font-weight:800;text-decoration:none;cursor:pointer}.hero-card{background:linear-gradient(145deg,#18274b,#11172b);border:1px solid #34456b;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0006}.hero-card .big{font-size:3.2rem;font-weight:900;color:var(--cyan)}.hero-card p{margin:5px 0}.section{padding:35px 0 55px}.section h2{font-size:2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:0 0 9px}.price{font-size:2rem;font-weight:900;color:var(--cyan)}.card p{color:var(--muted);min-height:40px}.card .btn{width:100%;margin-top:10px;text-align:center}
+    .payment-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}.pay-method{display:flex;gap:10px;margin:15px 0}.method{flex:1;padding:14px;border-radius:13px;border:1px solid var(--line);background:#101a31;color:var(--text);font-weight:900;cursor:pointer}.method.active{border-color:var(--pink);background:#35182f}.method.nagad.active{border-color:#ff7777;background:#351d25}.numberbox{background:#0b1225;border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:12px}.number{font-size:1.45rem;font-weight:900;letter-spacing:1px}.copy{float:right;background:#263653;color:white;border:0;padding:8px 11px;border-radius:9px;cursor:pointer}.steps{color:var(--muted);line-height:1.9;padding-left:20px}.form label{display:block;font-size:.9rem;font-weight:700;margin:14px 0 7px}.form input,.form select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #344362;background:#0a1224;color:white;font:inherit;outline:none}.form input:focus,.form select:focus{border-color:var(--cyan)}.form .btn{width:100%;margin-top:18px}.notice{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:14px}.status{display:none;margin-top:15px;padding:13px;border-radius:11px;background:#172c38;color:#a7f5db;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.tag{display:inline-block;color:var(--cyan);background:#123246;padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:800}
+    @media(max-width:760px){.hero,.payment-layout{grid-template-columns:1fr}.hero{padding-top:35px}.cards{grid-template-columns:1fr}.nav a{margin-left:10px}.hero-card{max-width:500px}}
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">☁ CloudPlay <span>BD</span></div>
-    <div class="userline"><span class="pill">BROWSER GAMING DEMO</span><span id="userBadge" class="pill">Not logged in</span></div>
+  <header class="wrap nav">
+    <div class="brand">CLOUDPLAY <span>BD</span></div>
+    <nav><a href="#packages">Packages</a><a href="#payment">Payment</a></nav>
   </header>
-  <section class="hero">
-    <div class="eyebrow">Your game. Your time.</div>
-    <h1>Enter the game.<br><em>Own the moment.</em></h1>
-    <p>Choose a game, buy play time and enjoy your session. This first version is a website demo; game streaming and real payments will be connected in later stages.</p>
-  </section>
 
-  <section id="authPanel" class="panel">
-    <h2>Welcome to CloudPlay BD</h2>
-    <p class="muted small">Create a demo account or sign in on this browser.</p>
-    <div class="field"><label for="email">Email or username</label><input id="email" autocomplete="username" placeholder="player@example.com"></div>
-    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 4 characters"></div>
-    <div class="actions"><button id="loginBtn">Log in</button><button class="secondary" id="registerBtn">Create account</button></div>
-    <p id="authMessage" class="small muted" aria-live="polite"></p>
-  </section>
-
-  <main id="appPanel" class="hidden">
-    <div class="grid">
-      <section class="panel">
-        <h2>Choose your play time</h2>
-        <p class="muted small">Starter package</p>
-        <div class="package"><div><div class="price">৳15 <small>/ 10 minutes</small></div><div class="muted small">One demo session</div></div><button id="buyBtn">Buy 10 minutes</button></div>
-        <p class="muted small">Demo only: clicking Buy simulates a successful payment. No money is charged.</p>
-        <div class="notice">Real bKash/Nagad checkout will be added only after a secure backend and merchant payment setup are ready.</div>
-      </section>
-      <section class="panel">
-        <h2>Your gaming session</h2>
-        <div id="sessionStatus" class="status"><span class="dot"></span> No active session</div>
-        <div id="timer" class="timer">00:00</div>
-        <p id="selectedGame" class="muted small">Choose a game after buying time.</p>
-        <div class="actions"><button id="addTimeBtn" class="secondary" disabled>Add 10 min · ৳15</button><button id="endBtn" class="ghost" disabled>End demo session</button></div>
-        <p id="sessionMessage" class="small muted" aria-live="polite"></p>
-      </section>
-    </div>
-
-    <section class="panel">
-      <h2>Game library</h2>
-      <p class="muted small">Select a game to reserve it for your demo session.</p>
-      <div class="games">
-        <div class="game"><strong>GTA Vice City</strong><span class="muted small">Action · Open world</span><button class="secondary gameBtn" data-game="GTA Vice City">Select game</button></div>
-        <div class="game"><strong>GTA San Andreas</strong><span class="muted small">Action · Open world</span><button class="secondary gameBtn" data-game="GTA San Andreas">Select game</button></div>
-        <div class="game"><strong>Far Cry 4</strong><span class="muted small">Action · Adventure</span><button class="secondary gameBtn" data-game="Far Cry 4">Select game</button></div>
-        <div class="game"><strong>God of War</strong><span class="muted small">Action · Adventure</span><button class="secondary gameBtn" data-game="God of War">Select game</button></div>
-        <div class="game"><strong>God of War II</strong><span class="muted small">Action · Adventure</span><button class="secondary gameBtn" data-game="God of War II">Select game</button></div>
-        <div class="game"><strong>Chains of Olympus</strong><span class="muted small">Action · Adventure</span><button class="secondary gameBtn" data-game="God of War: Chains of Olympus">Select game</button></div>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Your games. Streamed.</div>
+        <h1>Play big.<br><span>Pay by the minute.</span></h1>
+        <p>Welcome to CloudPlay BD. Choose a gaming-time package, send your payment, and submit your transaction ID for admin verification.</p>
+        <a class="btn" href="#packages">Choose a package</a>
       </div>
-      <div class="notice">Selecting a game here does not launch it yet. The PC host and browser streaming connection are Stage 2 and Stage 3.</div>
+      <div class="hero-card">
+        <div class="tag">START GAMING</div>
+        <div class="big">৳15</div>
+        <h3>10 minutes of play</h3>
+        <p>Simple pay-as-you-play pricing.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="packages">
+      <h2>Choose your gaming time</h2>
+      <p class="sub">Select a package to prefill the payment form.</p>
+      <div class="cards">
+        <article class="card"><h3>Quick Match</h3><div class="price">৳15</div><p>10 minutes of gaming time</p><button class="btn" onclick="choosePackage(15)">Choose 10 minutes</button></article>
+        <article class="card"><h3>Long Session</h3><div class="price">৳30</div><p>20 minutes of gaming time</p><button class="btn" onclick="choosePackage(30)">Choose 20 minutes</button></article>
+        <article class="card"><h3>Game On</h3><div class="price">৳45</div><p>30 minutes of gaming time</p><button class="btn" onclick="choosePackage(45)">Choose 30 minutes</button></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="payment">
+      <h2>Payment & verification</h2>
+      <p class="sub">Send money first, then submit the transaction details below.</p>
+      <div class="payment-layout">
+        <div class="card">
+          <h3>1. Send Money</h3>
+          <p>Choose the payment service you used.</p>
+          <div class="pay-method">
+            <button type="button" class="method active" id="bkashBtn" onclick="setMethod('bKash')">bKash</button>
+            <button type="button" class="method nagad" id="nagadBtn" onclick="setMethod('Nagad')">Nagad</button>
+          </div>
+          <div class="numberbox">
+            <div class="notice" style="margin:0 0 7px">SEND MONEY TO THIS NUMBER</div>
+            <span class="number" id="paymentNumber">01941409077</span>
+            <button class="copy" type="button" onclick="copyNumber()">Copy</button>
+            <div class="notice">Payment type: Send Money</div>
+          </div>
+          <h3 style="margin-top:24px">How it works</h3>
+          <ol class="steps">
+            <li>Send the exact package amount.</li>
+            <li>Copy the Transaction ID (TrxID) from your payment confirmation.</li>
+            <li>Enter your sender number and TrxID in the form.</li>
+            <li>Wait for an admin to verify your payment.</li>
+          </ol>
+        </div>
+
+        <div class="card form">
+          <h3>2. Submit Transaction ID</h3>
+          <form id="paymentForm">
+            <label for="method">Payment method</label>
+            <select id="method" required onchange="setMethod(this.value)">
+              <option value="bKash">bKash</option><option value="Nagad">Nagad</option>
+            </select>
+            <label for="amount">Gaming package</label>
+            <select id="amount" required>
+              <option value="15">10 minutes — ৳15</option>
+              <option value="30">20 minutes — ৳30</option>
+              <option value="45">30 minutes — ৳45</option>
+            </select>
+            <label for="sender">Sender mobile number</label>
+            <input id="sender" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" required>
+            <label for="trxid">Transaction ID (TrxID)</label>
+            <input id="trxid" type="text" placeholder="Enter your TrxID" maxlength="60" required>
+            <button class="btn" type="submit">Submit for verification</button>
+          </form>
+          <div class="status" id="status" role="status"></div>
+          <p class="notice">Demo only: this page does not send or securely save payment submissions. Connect a backend/admin dashboard before accepting real customer payments. Never ask customers for their PIN or OTP. Do not add gaming minutes until payment is verified.</p>
+        </div>
+      </div>
     </section>
   </main>
-  <div id="logoutArea" class="actions hidden"><button id="logoutBtn" class="ghost">Log out</button></div>
-  <footer class="footer">© CloudPlay BD · Stage 1 website prototype · Demo accounts and payments are stored only in this browser.</footer>
-</div>
-<script>
-const $ = id => document.getElementById(id);
-const USERS_KEY='cpbd_demo_users_v1', SESSION_KEY='cpbd_demo_session_v1', CURRENT_KEY='cpbd_demo_current_v1';
-let currentUser=localStorage.getItem(CURRENT_KEY)||'';
-let session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
-let selected='';
 
-function users(){try{return JSON.parse(localStorage.getItem(USERS_KEY)||'{}')}catch{return {}}}
-function saveSession(){localStorage.setItem(SESSION_KEY,JSON.stringify(session))}
-function setMessage(id,msg){$(id).textContent=msg}
-function showApp(){
-  const logged=!!currentUser;
-  $('authPanel').classList.toggle('hidden',logged);
-  $('appPanel').classList.toggle('hidden',!logged);
-  $('logoutArea').classList.toggle('hidden',!logged);
-  $('userBadge').textContent=logged?'Player: '+currentUser:'Not logged in';
-  if(logged) renderSession();
-}
-function login(){
-  const name=$('email').value.trim().toLowerCase(), pass=$('password').value;
-  if(!name||!pass){setMessage('authMessage','Enter your username/email and password.');return}
-  const all=users();
-  if(!all[name]||all[name]!==pass){setMessage('authMessage','Account not found or password is incorrect. Create a demo account first.');return}
-  currentUser=name;localStorage.setItem(CURRENT_KEY,currentUser);setMessage('authMessage','');showApp();
-}
-function register(){
-  const name=$('email').value.trim().toLowerCase(), pass=$('password').value;
-  if(!name||pass.length<4){setMessage('authMessage','Enter a username/email and a password with at least 4 characters.');return}
-  const all=users();if(all[name]){setMessage('authMessage','This demo account already exists. Please log in.');return}
-  all[name]=pass;localStorage.setItem(USERS_KEY,JSON.stringify(all));currentUser=name;localStorage.setItem(CURRENT_KEY,currentUser);setMessage('authMessage','Demo account created.');showApp();
-}
-function renderSession(){
-  if(!session||session.user!==currentUser){$('timer').textContent='00:00';$('sessionStatus').innerHTML='<span class="dot"></span> No active session';$('selectedGame').textContent='Choose a game after buying time.';$('addTimeBtn').disabled=true;$('endBtn').disabled=true;return}
-  const remaining=Math.max(0,Math.ceil((session.endsAt-Date.now())/1000));
-  const mins=String(Math.floor(remaining/60)).padStart(2,'0'), secs=String(remaining%60).padStart(2,'0');
-  $('timer').textContent=mins+':'+secs;
-  $('selectedGame').textContent=session.game?'Selected game: '+session.game:'No game selected yet. Choose one below.';
-  $('sessionStatus').innerHTML=remaining>0?'<span class="dot"></span> Session active (demo)':'<span class="dot"></span> Session ended';
-  $('addTimeBtn').disabled=remaining<=0;$('endBtn').disabled=remaining<=0;
-  if(remaining<=0){session=null;saveSession();$('timer').textContent='00:00';$('sessionStatus').textContent='Session expired';setMessage('sessionMessage','Your demo time has ended. Buy another package to start a new session.');$('addTimeBtn').disabled=true;$('endBtn').disabled=true}
-}
-$('loginBtn').addEventListener('click',login);$('registerBtn').addEventListener('click',register);
-$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-$('logoutBtn').addEventListener('click',()=>{currentUser='';localStorage.removeItem(CURRENT_KEY);showApp()});
-$('buyBtn').addEventListener('click',()=>{
-  if(session&&session.user===currentUser&&session.endsAt>Date.now()){setMessage('sessionMessage','You already have an active session. Use Add 10 min to extend it.');return}
-  session={user:currentUser,game:selected,endsAt:Date.now()+600000};saveSession();setMessage('sessionMessage','Demo purchase successful: ৳15 simulated. Your 10-minute timer has started.');renderSession();
-});
-$('addTimeBtn').addEventListener('click',()=>{
-  if(!session||session.user!==currentUser)return;
-  session.endsAt=Math.max(Date.now(),session.endsAt)+600000;saveSession();setMessage('sessionMessage','10 demo minutes added.');renderSession();
-});
-$('endBtn').addEventListener('click',()=>{session=null;saveSession();setMessage('sessionMessage','Demo session ended.');renderSession()});
-document.querySelectorAll('.gameBtn').forEach(btn=>btn.addEventListener('click',()=>{
-  selected=btn.dataset.game;
-  if(session&&session.user===currentUser){session.game=selected;saveSession();renderSession();setMessage('sessionMessage','Game selected: '+selected+'. Actual game launch will be connected in a later stage.')}
-  else setMessage('sessionMessage','Selected '+selected+'. Buy 10 minutes to start a demo session.');
-}));
-setInterval(()=>{if(currentUser&&session&&session.user===currentUser)renderSession()},500);
-showApp();
-</script>
+  <footer class="wrap footer">© 2026 CloudPlay BD. All rights reserved. <span style="float:right">Game time, on your terms.</span></footer>
+
+  <script>
+    let selectedMethod = 'bKash';
+    function setMethod(method) {
+      selectedMethod = method;
+      document.getElementById('method').value = method;
+      document.getElementById('bkashBtn').classList.toggle('active', method === 'bKash');
+      document.getElementById('nagadBtn').classList.toggle('active', method === 'Nagad');
+    }
+    function choosePackage(amount) {
+      document.getElementById('amount').value = String(amount);
+      document.getElementById('payment').scrollIntoView({behavior:'smooth'});
+    }
+    async function copyNumber() {
+      try { await navigator.clipboard.writeText('01941409077'); alert('Payment number copied.'); }
+      catch(e) { alert('Please copy this number manually: 01941409077'); }
+    }
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const method = document.getElementById('method').value;
+      const amount = document.getElementById('amount').value;
+      const sender = document.getElementById('sender').value.trim();
+      const trxid = document.getElementById('trxid').value.trim();
+      if (!/^01[0-9]{9}$/.test(sender)) { alert('Enter a valid 11-digit Bangladesh mobile number.'); return; }
+      if (!trxid) { alert('Enter your transaction ID.'); return; }
+      const status = document.getElementById('status');
+      status.style.display = 'block';
+      status.textContent = 'Demo submission prepared — ' + method + ', ৳' + amount + ', sender ' + sender + ', TrxID ' + trxid + '. No payment was verified and no gaming time was added. Connect a secure backend to receive this submission.';
+    });
+  </script>
 </body>
 </html>
