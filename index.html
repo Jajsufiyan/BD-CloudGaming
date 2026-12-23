@@ -1,103 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="CloudPlay BD — a cloud gaming service prototype.">
-  <title>CloudPlay BD | Play Anywhere</title>
-  <style>
-    :root{--bg:#080d1b;--panel:#111a30;--panel2:#172442;--text:#f5f7ff;--muted:#aab8d4;--cyan:#56ddff;--purple:#8b7cff;--line:#263553}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#080d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:1.25rem;letter-spacing:-.04em}.brand span{color:var(--cyan)}
-    nav{display:flex;gap:24px;color:var(--muted);font-size:.94rem}nav a:hover{color:var(--cyan)}
-    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;background:linear-gradient(110deg,var(--cyan),#8c9cff);color:#07101f;font-weight:800;border:0;cursor:pointer}
-    .button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
-    .hero{padding:94px 0 78px;background:radial-gradient(ellipse at 75% 20%,#253d70 0,transparent 42%),radial-gradient(ellipse at 15% 70%,#192650 0,transparent 45%)}
-    .eyebrow{display:inline-block;color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
-    h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.06em;max-width:800px;margin:18px 0}
-    h1 span{background:linear-gradient(90deg,var(--cyan),#a99aff);background-clip:text;color:transparent}
-    .lead{color:var(--muted);font-size:1.13rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .notice{margin-top:26px;padding:13px 16px;border:1px solid #645b2c;background:#2a2514;color:#f5dfa0;border-radius:12px;max-width:760px;font-size:.9rem}
-    section{padding:76px 0}.section-head{text-align:center;margin:0 auto 36px;max-width:650px}.section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:8px 0}.section-head p,.muted{color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}
-    .game-icon{font-size:2rem}.card h3{margin:12px 0 5px}.card p{color:var(--muted);margin:0}
-    .price{font-size:2rem;font-weight:900;color:var(--cyan);margin:14px 0}.price small{font-size:.85rem;color:var(--muted);font-weight:500}
-    .featured{outline:2px solid #667cff;position:relative}.tag{font-size:.72rem;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-num{width:36px;height:36px;border-radius:11px;background:#253b67;color:var(--cyan);display:grid;place-items:center;font-weight:900}
-    .cta{background:linear-gradient(120deg,#172a50,#171d3c);border:1px solid var(--line);border-radius:24px;padding:42px;text-align:center}
-    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){nav{gap:12px;font-size:.82rem}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.grid,.steps{grid-template-columns:1fr}.hero{padding:68px 0 56px}section{padding:56px 0}.cta{padding:28px 18px}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>CloudPlay BD | Cloud Gaming</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a30;--panel2:#172442;--text:#f5f7ff;--muted:#aab8d4;--cyan:#56ddff;--purple:#8b7cff;--line:#263553;--good:#65dfaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#080d1bee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:1.25rem}.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:11px;background:linear-gradient(110deg,var(--cyan),#9b9aff);color:#07101f;font-weight:800;border:0;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:78px 0 65px;background:radial-gradient(ellipse at 75% 20%,#253d70 0,transparent 42%),radial-gradient(ellipse at 15% 70%,#192650 0,transparent 45%)}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.06em;max-width:800px;margin:16px 0}h1 span{background:linear-gradient(90deg,var(--cyan),#a99aff);background-clip:text;color:transparent}
+.lead,.muted{color:var(--muted)}.lead{font-size:1.1rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.notice{margin-top:24px;padding:13px 16px;border:1px solid #645b2c;background:#2a2514;color:#f5dfa0;border-radius:12px;max-width:850px;font-size:.9rem}
+section{padding:65px 0}.head{text-align:center;max-width:680px;margin:0 auto 30px}.head h2{font-size:clamp(2rem,4vw,2.8rem);margin:7px 0;letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.cover{width:100%;aspect-ratio:3/3.2;object-fit:cover;display:block;background:#18233d}.cardbody{padding:17px}.card h3{margin:3px 0 5px;font-size:1.08rem}.card p{margin:0 0 14px;color:var(--muted);font-size:.9rem}.status{font-size:.76rem;color:#f2d38b;margin-bottom:12px}
+.price{font-size:1.8rem;color:var(--cyan);font-weight:900}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plan{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.cta{padding:32px;background:linear-gradient(120deg,#172a50,#171d3c);border:1px solid var(--line);border-radius:20px;text-align:center}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#000b;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{width:min(460px,100%);background:#111a30;border:1px solid var(--line);border-radius:18px;padding:24px;max-height:90vh;overflow:auto}
+.field{display:grid;gap:6px;margin:12px 0;text-align:left}.field input,.field select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#080d1b;color:white}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.small{font-size:.8rem;color:var(--muted)}
+.adminbox{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:18px}
+@media(max-width:760px){.grid,.plans,.steps{grid-template-columns:1fr 1fr}.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:58px 0}.grid{gap:12px}}
+@media(max-width:480px){.grid,.plans,.steps{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#">🎮 <span>CloudPlay</span> BD</a>
-    <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
-  </div>
-</header>
-
+<header><div class="wrap nav">
+<a class="brand" href="#">🎮 <span>CloudPlay</span> BD</a>
+<nav><a href="#games">Games</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#payments">Payments</a><button class="btn secondary" id="accountBtn">Login / Register</button></nav>
+</div></header>
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">A cloud gaming project from Bangladesh</span>
-      <h1>Your games.<br><span>Your screen. Anywhere.</span></h1>
-      <p class="lead">Discover the CloudPlay BD experience. We're building a simple way to stream games from a gaming PC to your phone or computer.</p>
-      <div class="actions"><a class="button" href="#how">See how it works</a><a class="button secondary" href="#games">Explore games</a></div>
-      <div class="notice"><strong>Prototype notice:</strong> CloudPlay BD is currently in testing. Game streaming, bookings and payments are not active yet. Listed games and prices are examples only.</div>
-    </div>
-  </section>
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Cloud gaming project · Bangladesh</span>
+<h1>Your games.<br><span>Your screen. Anywhere.</span></h1>
+<p class="lead">A growing cloud gaming project. Browse the catalogue and learn how remote game streaming works.</p>
+<div class="actions"><a class="btn" href="#games">Browse games</a><a class="btn secondary" href="#how">How to play</a></div>
+<div class="notice"><b>Prototype notice:</b> This is a demo website. Accounts are stored only in this browser, Play Now does not start a real session, and payments are not enabled. Do not use real passwords or send money through this demo.</div>
+</div></section>
 
-  <section id="games">
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Game library</span><h2>What would you play?</h2><p>These are games requested for the CloudPlay BD catalogue. They are wishlist listings only; a title will be playable only after we confirm lawful access, install it, and test that the server can run and stream it.</p></div>
-      <div class="grid">
-        <article class="card"><div class="game-icon">🚕</div><h3>Grand Theft Auto: Vice City</h3><p>Open-world action adventure.</p><span class="tag">Requested game</span></article>
-        <article class="card"><div class="game-icon">🚘</div><h3>Grand Theft Auto: San Andreas</h3><p>Open-world action adventure.</p><span class="tag">Requested game</span></article>
-        <article class="card"><div class="game-icon">🎯</div><h3>Far Cry 4</h3><p>Open-world first-person action.</p><span class="tag">Requested game</span></article>
-        <article class="card"><div class="game-icon">⚔️</div><h3>God of War</h3><p>Original Greek-mythology action adventure.</p><span class="tag">Requested game</span></article>
-        <article class="card"><div class="game-icon">🛡️</div><h3>God of War II</h3><p>Mythological action adventure.</p><span class="tag">Requested game</span></article>
-        <article class="card"><div class="game-icon">🌊</div><h3>God of War: Chains of Olympus</h3><p>Portable God of War adventure.</p><span class="tag">Requested game</span></article>
-      </div>
-    </div>
-  </section>
+<section id="games"><div class="wrap">
+<div class="head"><span class="eyebrow">Game library</span><h2>Choose your adventure</h2><p class="muted">Fan-made catalogue artwork is used here, not official game cover art. Availability is not yet confirmed.</p></div>
+<div class="grid" id="gameGrid"></div>
+</div></section>
 
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Getting started</span><h2>How cloud gaming works</h2><p>A game runs on a host PC. The video is streamed to your device, while your controls are sent back to the PC.</p></div>
-      <div class="steps">
-        <article class="card"><div class="step-num">1</div><h3>Choose a game</h3><p>Browse the games that are actually available for a session.</p></article>
-        <article class="card"><div class="step-num">2</div><h3>Connect your device</h3><p>Use a supported streaming app and a stable internet connection.</p></article>
-        <article class="card"><div class="step-num">3</div><h3>Start playing</h3><p>Play remotely while the host PC runs the game.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="how"><div class="wrap">
+<div class="head"><span class="eyebrow">Getting started</span><h2>How cloud gaming works</h2><p class="muted">The game runs on a host PC. Video streams to your device and your controls are sent back.</p></div>
+<div class="steps"><div class="step"><b>01 · Choose</b><p class="muted">Pick a title that is actually installed and available.</p></div><div class="step"><b>02 · Connect</b><p class="muted">Connect with a supported streaming app and stable network.</p></div><div class="step"><b>03 · Play</b><p class="muted">Start a session once the server is ready.</p></div></div>
+</div></section>
 
-  <section id="pricing">
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Coming later</span><h2>Simple session plans</h2><p>Sample prices for planning only. No purchase or booking can be made through this demo website.</p></div>
-      <div class="grid">
-        <article class="card"><span class="tag">Starter</span><h3>15 minutes</h3><div class="price">৳10</div><p>Example session price.</p></article>
-        <article class="card featured"><span class="tag">Popular example</span><h3>30 minutes</h3><div class="price">৳20</div><p>Example session price.</p></article>
-        <article class="card"><span class="tag">Long play</span><h3>1 hour</h3><div class="price">৳35</div><p>Example session price.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="pricing"><div class="wrap">
+<div class="head"><span class="eyebrow">Example plans</span><h2>Simple session pricing</h2><p class="muted">Illustrative prices only. No bookings or purchases are active.</p></div>
+<div class="plans"><div class="plan"><b>15 minutes</b><div class="price">৳10</div><p class="muted">Example only</p></div><div class="plan"><b>30 minutes</b><div class="price">৳20</div><p class="muted">Example only</p></div><div class="plan"><b>1 hour</b><div class="price">৳35</div><p class="muted">Example only</p></div></div>
+</div></section>
 
-  <section id="contact">
-    <div class="wrap"><div class="cta">
-      <span class="eyebrow">Stay tuned</span><h2>CloudPlay BD is in development.</h2>
-      <p class="muted">Want to know when testing begins? Contact details will be added here before launch.</p>
-      <a class="button" href="mailto:your-email@example.com?subject=CloudPlay%20BD%20enquiry">Email us</a>
-      <p class="muted" style="font-size:.8rem;margin-bottom:0">Replace the placeholder email address in index.html before publishing.</p>
-    </div></div>
-  </section>
+<section id="payments"><div class="wrap"><div class="cta">
+<span class="eyebrow">Payments · coming later</span><h2>bKash & Nagad</h2>
+<p class="muted">Payment checkout is not connected. We will add a legitimate merchant checkout after the service and merchant accounts are ready.</p>
+<div class="row" style="justify-content:center"><button class="btn" id="bkashBtn">bKash (not active)</button><button class="btn secondary" id="nagadBtn">Nagad (not active)</button></div>
+</div></div></section>
+
+<section id="admin"><div class="wrap"><div class="head"><span class="eyebrow">Owner tools</span><h2>Admin dashboard preview</h2><p class="muted">This is a local demo preview only. It is not a secure admin system.</p></div>
+<div class="adminbox"><div class="row" style="justify-content:space-between"><b>Demo admin panel</b><button class="btn secondary" id="adminBtn">Open preview</button></div><div id="adminPanel" class="hidden"><p>Catalogue entries: <b>6</b></p><p>Live game servers: <b>0</b></p><p>Active paid sessions: <b>0</b></p><p class="small">Real user management, payments and session controls require a secure backend and server-side authorization.</p></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="cta"><span class="eyebrow">Contact</span><h2>CloudPlay BD is in development.</h2><p class="muted">Replace this placeholder with your business email before launch.</p><a class="btn" href="mailto:your-email@example.com?subject=CloudPlay%20BD%20enquiry">Email us</a></div></div></section>
 </main>
+<footer><div class="wrap">© <span id="year"></span> CloudPlay BD · Independent prototype. Game titles and trademarks belong to their respective owners.</div></footer>
 
-<footer><div class="wrap footer-row"><span>© <span id="year"></span> CloudPlay BD</span><span>Independent cloud gaming prototype · Bangladesh</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+<div class="modal" id="authModal"><div class="modalbox">
+<div class="row" style="justify-content:space-between"><h2 id="authTitle">Customer login</h2><button class="btn secondary" id="closeModal">Close</button></div>
+<p class="small">Demo only: details stay in this browser and are not securely stored. Do not enter a real password.</p>
+<div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+<div class="field"><label for="authPass">Demo password</label><input id="authPass" type="password" placeholder="Use a fake demo password"></div>
+<div class="row"><button class="btn" id="loginBtn">Login demo</button><button class="btn secondary" id="registerBtn">Register demo</button></div>
+<p id="authMessage" class="small" role="status"></p>
+</div></div>
+<script>
+const games=[
+ {name:"GTA: Vice City",desc:"Open-world action adventure",img:"assets/gta-vc.svg"},
+ {name:"GTA: San Andreas",desc:"Open-world action adventure",img:"assets/gta-sa.svg"},
+ {name:"Far Cry 4",desc:"Himalayan action adventure",img:"assets/far-cry-4.svg"},
+ {name:"God of War",desc:"Greek mythology action adventure",img:"assets/gow-1.svg"},
+ {name:"God of War II",desc:"Mythological action sequel",img:"assets/gow-2.svg"},
+ {name:"God of War: Chains of Olympus",desc:"Portable mythological adventure",img:"assets/chains.svg"}
+];
+const grid=document.getElementById("gameGrid");
+games.forEach((g,i)=>{const card=document.createElement("article");card.className="card";card.innerHTML=`<img class="cover" src="${g.img}" alt="Fan-made catalogue artwork for ${g.name}"><div class="cardbody"><h3>${g.name}</h3><p>${g.desc}</p><div class="status">● Not yet confirmed playable</div><button class="btn playBtn" data-game="${i}">Play Now</button></div>`;grid.appendChild(card)});
+document.getElementById("year").textContent=new Date().getFullYear();
+document.querySelectorAll(".playBtn").forEach(b=>b.addEventListener("click",()=>alert("Thanks for your interest in "+games[Number(b.dataset.game)].name+"! CloudPlay BD's game server is not connected yet. This button is a demo only.")));
+const modal=document.getElementById("authModal");
+document.getElementById("accountBtn").onclick=()=>modal.classList.add("open");
+document.getElementById("closeModal").onclick=()=>modal.classList.remove("open");
+function demoAuth(action){
+ const email=document.getElementById("authEmail").value.trim(),pass=document.getElementById("authPass").value;
+ const msg=document.getElementById("authMessage");
+ if(!email||!pass){msg.textContent="Enter a demo email and fake password.";return}
+ let users={};try{users=JSON.parse(localStorage.getItem("cpbd_demo_users")||"{}")}catch(e){}
+ if(action==="register"){if(users[email]){msg.textContent="This demo email is already registered in this browser.";return}users[email]="demo";localStorage.setItem("cpbd_demo_users",JSON.stringify(users));msg.textContent="Demo registration complete in this browser. No secure account was created."}
+ else{msg.textContent=users[email]?"Demo login successful in this browser.":"No demo account found. Try Register demo first."}
+}
+document.getElementById("loginBtn").onclick=()=>demoAuth("login");
+document.getElementById("registerBtn").onclick=()=>demoAuth("register");
+document.getElementById("bkashBtn").onclick=()=>alert("bKash checkout is not connected. Do not send money to anyone from this demo.");
+document.getElementById("nagadBtn").onclick=()=>alert("Nagad checkout is not connected. Do not send money to anyone from this demo.");
+document.getElementById("adminBtn").onclick=()=>document.getElementById("adminPanel").classList.toggle("hidden");
+</script>
+</body></html>
