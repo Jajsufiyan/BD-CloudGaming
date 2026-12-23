@@ -3,131 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d1d">
-  <title>CloudPlay BD | Play Without Limits</title>
+  <meta name="theme-color" content="#080c19">
+  <title>CloudPlay BD | Free Cloud Gaming</title>
   <style>
-    :root{--bg:#080c19;--panel:#111a31;--panel2:#172442;--text:#f4f7ff;--muted:#9ba9c7;--cyan:#55e5ff;--purple:#8b6cff;--pink:#f05aa8;--line:#293653}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25205a 0,transparent 35%),radial-gradient(ellipse at 0% 35%,#102e4b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
-    .wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.3px}.brand span{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.93rem}
-    .hero{padding:65px 0 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a18aff,var(--pink));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:600px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 19px;background:linear-gradient(100deg,#5b7cff,#9a62ff);color:white;font-weight:800;text-decoration:none;cursor:pointer}.hero-card{background:linear-gradient(145deg,#18274b,#11172b);border:1px solid #34456b;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0006}.hero-card .big{font-size:3.2rem;font-weight:900;color:var(--cyan)}.hero-card p{margin:5px 0}.section{padding:35px 0 55px}.section h2{font-size:2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:0 0 9px}.price{font-size:2rem;font-weight:900;color:var(--cyan)}.card p{color:var(--muted);min-height:40px}.card .btn{width:100%;margin-top:10px;text-align:center}
-    .payment-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}.pay-method{display:flex;gap:10px;margin:15px 0}.method{flex:1;padding:14px;border-radius:13px;border:1px solid var(--line);background:#101a31;color:var(--text);font-weight:900;cursor:pointer}.method.active{border-color:var(--pink);background:#35182f}.method.nagad.active{border-color:#ff7777;background:#351d25}.numberbox{background:#0b1225;border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:12px}.number{font-size:1.45rem;font-weight:900;letter-spacing:1px}.copy{float:right;background:#263653;color:white;border:0;padding:8px 11px;border-radius:9px;cursor:pointer}.steps{color:var(--muted);line-height:1.9;padding-left:20px}.form label{display:block;font-size:.9rem;font-weight:700;margin:14px 0 7px}.form input,.form select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #344362;background:#0a1224;color:white;font:inherit;outline:none}.form input:focus,.form select:focus{border-color:var(--cyan)}.form .btn{width:100%;margin-top:18px}.notice{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:14px}.status{display:none;margin-top:15px;padding:13px;border-radius:11px;background:#172c38;color:#a7f5db;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.tag{display:inline-block;color:var(--cyan);background:#123246;padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:800}
-    @media(max-width:760px){.hero,.payment-layout{grid-template-columns:1fr}.hero{padding-top:35px}.cards{grid-template-columns:1fr}.nav a{margin-left:10px}.hero-card{max-width:500px}}
+    :root{--bg:#080c19;--panel:#121c34;--panel2:#192747;--text:#f4f7ff;--muted:#a8b4ce;--cyan:#55e5ff;--purple:#906cff;--line:#2b3b5e}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29205c 0,transparent 36%),radial-gradient(ellipse at 0% 35%,#10334d 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+    .wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.4px}.brand span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.93rem}nav a:hover{color:var(--cyan)}
+    .hero{padding:68px 0 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a18aff,#f05aa8);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:610px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(100deg,#547cff,#9862ff);color:white;font-weight:800;text-decoration:none;cursor:pointer}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.hero-card{background:linear-gradient(145deg,#19294d,#11172b);border:1px solid #34466d;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0006}.hero-card .big{font-size:3rem;font-weight:900;color:var(--cyan)}.hero-card p{margin:6px 0}.tag{display:inline-block;color:var(--cyan);background:#123246;padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:800}
+    .section{padding:35px 0 55px}.section h2{font-size:2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:0 0 9px}.card p{color:var(--muted);line-height:1.6;min-height:48px}.card .btn{width:100%;margin-top:10px;text-align:center}.free{font-size:1.8rem;font-weight:900;color:var(--cyan)}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:#111a30;border:1px solid var(--line);border-radius:16px;padding:20px}.step b{color:var(--cyan);font-size:1.2rem}.step p{color:var(--muted);line-height:1.6;margin-bottom:0}.notice{margin-top:18px;padding:15px 17px;border:1px solid #5b4a27;background:#282315;color:#f4dfaa;border-radius:13px;line-height:1.6;font-size:.9rem}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.cards,.how{grid-template-columns:1fr}.nav{align-items:flex-start;gap:15px;flex-direction:column}nav a{margin:0 16px 0 0}.hero-card{max-width:500px}}
   </style>
 </head>
 <body>
   <header class="wrap nav">
     <div class="brand">CLOUDPLAY <span>BD</span></div>
-    <nav><a href="#packages">Packages</a><a href="#payment">Payment</a></nav>
+    <nav><a href="#games">Games</a><a href="#how">How to play</a></nav>
   </header>
-
   <main>
     <section class="wrap hero">
       <div>
         <div class="eyebrow">Your games. Streamed.</div>
-        <h1>Play big.<br><span>Pay by the minute.</span></h1>
-        <p>Welcome to CloudPlay BD. Choose a gaming-time package, send your payment, and submit your transaction ID for admin verification.</p>
-        <a class="btn" href="#packages">Choose a package</a>
+        <h1>Play big.<br><span>Play for free.</span></h1>
+        <p>Welcome to CloudPlay BD. Choose a game and start a free gaming session. No payment, bKash, Nagad, or transaction ID required.</p>
+        <a class="btn" href="#games">Explore games</a>
       </div>
       <div class="hero-card">
-        <div class="tag">START GAMING</div>
-        <div class="big">৳15</div>
-        <h3>10 minutes of play</h3>
-        <p>Simple pay-as-you-play pricing.</p>
+        <div class="tag">FREE ACCESS</div>
+        <div class="big">৳0</div>
+        <h3>Free to play</h3>
+        <p>No packages. No checkout. Just gaming.</p>
       </div>
     </section>
 
-    <section class="wrap section" id="packages">
-      <h2>Choose your gaming time</h2>
-      <p class="sub">Select a package to prefill the payment form.</p>
+    <section class="wrap section" id="games">
+      <h2>Choose your game</h2>
+      <p class="sub">Select a game to launch your streaming session.</p>
       <div class="cards">
-        <article class="card"><h3>Quick Match</h3><div class="price">৳15</div><p>10 minutes of gaming time</p><button class="btn" onclick="choosePackage(15)">Choose 10 minutes</button></article>
-        <article class="card"><h3>Long Session</h3><div class="price">৳30</div><p>20 minutes of gaming time</p><button class="btn" onclick="choosePackage(30)">Choose 20 minutes</button></article>
-        <article class="card"><h3>Game On</h3><div class="price">৳45</div><p>30 minutes of gaming time</p><button class="btn" onclick="choosePackage(45)">Choose 30 minutes</button></article>
+        <article class="card"><h3>Game 01</h3><div class="free">FREE</div><p>Play your first game on CloudPlay BD.</p><button class="btn" onclick="launchGame('Game 01')">Play Now</button></article>
+        <article class="card"><h3>Game 02</h3><div class="free">FREE</div><p>Choose another game from the collection.</p><button class="btn" onclick="launchGame('Game 02')">Play Now</button></article>
+        <article class="card"><h3>Game 03</h3><div class="free">FREE</div><p>More games can be added by the host admin.</p><button class="btn" onclick="launchGame('Game 03')">Play Now</button></article>
       </div>
+      <div class="notice" id="launchNotice" role="status">Streaming is not connected to this page yet. The host must configure a browser-compatible streaming link before Play Now can start a game. Moonlight/Sunshine setup on its own does not automatically make a browser stream.</div>
     </section>
 
-    <section class="wrap section" id="payment">
-      <h2>Payment & verification</h2>
-      <p class="sub">Send money first, then submit the transaction details below.</p>
-      <div class="payment-layout">
-        <div class="card">
-          <h3>1. Send Money</h3>
-          <p>Choose the payment service you used.</p>
-          <div class="pay-method">
-            <button type="button" class="method active" id="bkashBtn" onclick="setMethod('bKash')">bKash</button>
-            <button type="button" class="method nagad" id="nagadBtn" onclick="setMethod('Nagad')">Nagad</button>
-          </div>
-          <div class="numberbox">
-            <div class="notice" style="margin:0 0 7px">SEND MONEY TO THIS NUMBER</div>
-            <span class="number" id="paymentNumber">01941409077</span>
-            <button class="copy" type="button" onclick="copyNumber()">Copy</button>
-            <div class="notice">Payment type: Send Money</div>
-          </div>
-          <h3 style="margin-top:24px">How it works</h3>
-          <ol class="steps">
-            <li>Send the exact package amount.</li>
-            <li>Copy the Transaction ID (TrxID) from your payment confirmation.</li>
-            <li>Enter your sender number and TrxID in the form.</li>
-            <li>Wait for an admin to verify your payment.</li>
-          </ol>
-        </div>
-
-        <div class="card form">
-          <h3>2. Submit Transaction ID</h3>
-          <form id="paymentForm">
-            <label for="method">Payment method</label>
-            <select id="method" required onchange="setMethod(this.value)">
-              <option value="bKash">bKash</option><option value="Nagad">Nagad</option>
-            </select>
-            <label for="amount">Gaming package</label>
-            <select id="amount" required>
-              <option value="15">10 minutes — ৳15</option>
-              <option value="30">20 minutes — ৳30</option>
-              <option value="45">30 minutes — ৳45</option>
-            </select>
-            <label for="sender">Sender mobile number</label>
-            <input id="sender" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" required>
-            <label for="trxid">Transaction ID (TrxID)</label>
-            <input id="trxid" type="text" placeholder="Enter your TrxID" maxlength="60" required>
-            <button class="btn" type="submit">Submit for verification</button>
-          </form>
-          <div class="status" id="status" role="status"></div>
-          <p class="notice">Demo only: this page does not send or securely save payment submissions. Connect a backend/admin dashboard before accepting real customer payments. Never ask customers for their PIN or OTP. Do not add gaming minutes until payment is verified.</p>
-        </div>
+    <section class="wrap section" id="how">
+      <h2>How to play</h2>
+      <p class="sub">A simple three-step experience.</p>
+      <div class="how">
+        <div class="step"><b>01 — Choose</b><p>Pick a game from the games section.</p></div>
+        <div class="step"><b>02 — Connect</b><p>Open the configured streaming session and connect your controller or keyboard.</p></div>
+        <div class="step"><b>03 — Play</b><p>Enjoy your session. Access is currently free.</p></div>
       </div>
     </section>
   </main>
-
-  <footer class="wrap footer">© 2026 CloudPlay BD. All rights reserved. <span style="float:right">Game time, on your terms.</span></footer>
-
+  <footer class="wrap footer">© 2026 CloudPlay BD. All rights reserved. <span style="float:right">Free gaming access</span></footer>
   <script>
-    let selectedMethod = 'bKash';
-    function setMethod(method) {
-      selectedMethod = method;
-      document.getElementById('method').value = method;
-      document.getElementById('bkashBtn').classList.toggle('active', method === 'bKash');
-      document.getElementById('nagadBtn').classList.toggle('active', method === 'Nagad');
+    // Add your real browser-streaming URL here after your streaming service is configured.
+    // Example: const STREAM_URL = 'https://your-streaming-domain.example';
+    const STREAM_URL = '';
+    function launchGame(gameName){
+      if(STREAM_URL.trim()){
+        window.open(STREAM_URL, '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('launchNotice').textContent = gameName + ' is selected. The website is now free, but the actual browser-streaming connection still needs to be configured by the host admin.';
+        document.getElementById('launchNotice').scrollIntoView({behavior:'smooth',block:'center'});
+      }
     }
-    function choosePackage(amount) {
-      document.getElementById('amount').value = String(amount);
-      document.getElementById('payment').scrollIntoView({behavior:'smooth'});
-    }
-    async function copyNumber() {
-      try { await navigator.clipboard.writeText('01941409077'); alert('Payment number copied.'); }
-      catch(e) { alert('Please copy this number manually: 01941409077'); }
-    }
-    document.getElementById('paymentForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const method = document.getElementById('method').value;
-      const amount = document.getElementById('amount').value;
-      const sender = document.getElementById('sender').value.trim();
-      const trxid = document.getElementById('trxid').value.trim();
-      if (!/^01[0-9]{9}$/.test(sender)) { alert('Enter a valid 11-digit Bangladesh mobile number.'); return; }
-      if (!trxid) { alert('Enter your transaction ID.'); return; }
-      const status = document.getElementById('status');
-      status.style.display = 'block';
-      status.textContent = 'Demo submission prepared — ' + method + ', ৳' + amount + ', sender ' + sender + ', TrxID ' + trxid + '. No payment was verified and no gaming time was added. Connect a secure backend to receive this submission.';
-    });
   </script>
 </body>
 </html>
