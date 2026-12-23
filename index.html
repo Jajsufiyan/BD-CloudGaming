@@ -1,74 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080c19">
-  <title>CloudPlay BD | Free Cloud Gaming</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>NightPlay — Gaming Dashboard</title>
   <style>
-    :root{--bg:#080c19;--panel:#121c34;--panel2:#192747;--text:#f4f7ff;--muted:#a8b4ce;--cyan:#55e5ff;--purple:#906cff;--line:#2b3b5e}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29205c 0,transparent 36%),radial-gradient(ellipse at 0% 35%,#10334d 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
-    .wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.4px}.brand span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.93rem}nav a:hover{color:var(--cyan)}
-    .hero{padding:68px 0 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a18aff,#f05aa8);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:610px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(100deg,#547cff,#9862ff);color:white;font-weight:800;text-decoration:none;cursor:pointer}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.hero-card{background:linear-gradient(145deg,#19294d,#11172b);border:1px solid #34466d;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0006}.hero-card .big{font-size:3rem;font-weight:900;color:var(--cyan)}.hero-card p{margin:6px 0}.tag{display:inline-block;color:var(--cyan);background:#123246;padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:800}
-    .section{padding:35px 0 55px}.section h2{font-size:2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 25px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:0 0 9px}.card p{color:var(--muted);line-height:1.6;min-height:48px}.card .btn{width:100%;margin-top:10px;text-align:center}.free{font-size:1.8rem;font-weight:900;color:var(--cyan)}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:#111a30;border:1px solid var(--line);border-radius:16px;padding:20px}.step b{color:var(--cyan);font-size:1.2rem}.step p{color:var(--muted);line-height:1.6;margin-bottom:0}.notice{margin-top:18px;padding:15px 17px;border:1px solid #5b4a27;background:#282315;color:#f4dfaa;border-radius:13px;line-height:1.6;font-size:.9rem}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.cards,.how{grid-template-columns:1fr}.nav{align-items:flex-start;gap:15px;flex-direction:column}nav a{margin:0 16px 0 0}.hero-card{max-width:500px}}
+    :root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#26354c;--text:#eef4ff;--muted:#9aabc4;--accent:#7c5cff;--cyan:#36d9ff;--good:#45df9a}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#26315d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input{font:inherit} button{cursor:pointer;border:0;color:white;font-weight:700;transition:.2s} button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .hidden{display:none!important}.shell{max-width:1180px;margin:auto;padding:24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+    .brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--cyan)}.top-actions{display:flex;align-items:center;gap:12px}
+    .pill{padding:8px 13px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:13px}
+    .btn{padding:11px 17px;border-radius:12px;background:linear-gradient(120deg,var(--accent),#4c8cff);box-shadow:0 8px 25px #654cff35}.btn.secondary{background:#202d42;box-shadow:none;border:1px solid var(--line)}
+    .auth-wrap{min-height:75vh;display:grid;place-items:center}.auth-card{width:min(440px,100%);padding:30px;background:#111827eF;border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 80px #0008}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0 12px}.sub{color:var(--muted);margin:0 0 24px}.tabs{display:flex;background:#0b1220;padding:5px;border-radius:12px;margin:20px 0}.tabs button{flex:1;background:transparent;color:var(--muted);padding:9px;border-radius:9px}.tabs button.active{background:#26334b;color:white}
+    label{display:block;font-size:13px;color:#c1cee0;margin:14px 0 6px}input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#0b1220;color:white;border-radius:11px;outline:none}input:focus{border-color:var(--cyan)}
+    .wide{width:100%;margin-top:20px;padding:13px}.hint{font-size:12px;color:var(--muted);margin-top:14px}.error{color:#ff9292;font-size:13px;min-height:20px;margin-top:8px}
+    .welcome{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+    .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
+    .hero{position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(100deg,#111827 20%,#172b4b 100%)}.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:7%;top:-65px;background:radial-gradient(circle,#36d9ff55,transparent 67%);animation:float 5s ease-in-out infinite}.hero>*{position:relative}
+    @keyframes float{50%{transform:translateY(18px) scale(1.08)}} @keyframes pulse{50%{box-shadow:0 0 0 10px #45df9a12}}
+    .hero h2{font-size:30px;margin:8px 0}.hero p{max-width:470px;color:var(--muted);margin:0 0 18px}.play{width:max-content;padding:14px 24px;background:linear-gradient(120deg,#7657ff,#26b8ed);border-radius:13px;font-size:16px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#0c1422;border:1px solid var(--line);padding:17px;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;font-variant-numeric:tabular-nums}
+    .status{display:inline-flex;align-items:center;gap:8px;color:var(--good);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.section-title h3{margin:0;font-size:17px}
+    .connection{display:grid;gap:12px}.connection input{margin-top:5px}.connection .btn{width:100%}.small{font-size:12px;color:var(--muted)}
+    .activity{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #253248}.activity:last-child{border:0}.activity b{font-size:14px}.activity span{color:var(--muted);font-size:12px}
+    .footer{color:#71819a;text-align:center;font-size:12px;padding:28px 0 10px}
+    @media(max-width:760px){.shell{padding:16px}.grid{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}.topbar{margin-bottom:24px}.hero{min-height:245px}.auth-card{padding:23px}.top-actions .pill{display:none}}
   </style>
 </head>
 <body>
-  <header class="wrap nav">
-    <div class="brand">CLOUDPLAY <span>BD</span></div>
-    <nav><a href="#games">Games</a><a href="#how">How to play</a></nav>
-  </header>
-  <main>
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow">Your games. Streamed.</div>
-        <h1>Play big.<br><span>Play for free.</span></h1>
-        <p>Welcome to CloudPlay BD. Choose a game and start a free gaming session. No payment, bKash, Nagad, or transaction ID required.</p>
-        <a class="btn" href="#games">Explore games</a>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">NIGHT<span>PLAY</span> ✦</div>
+      <div class="top-actions">
+        <span class="pill">☾ Your gaming space</span>
+        <button id="logoutBtn" class="btn secondary hidden">Log out</button>
       </div>
-      <div class="hero-card">
-        <div class="tag">FREE ACCESS</div>
-        <div class="big">৳0</div>
-        <h3>Free to play</h3>
-        <p>No packages. No checkout. Just gaming.</p>
+    </header>
+
+    <section id="authView" class="auth-wrap">
+      <div class="auth-card">
+        <div class="eyebrow">Welcome to your game zone</div>
+        <h1>Ready to play?</h1>
+        <p class="sub">Sign in and jump into your personal gaming dashboard.</p>
+        <div class="tabs">
+          <button id="loginTab" class="active" type="button">Log in</button>
+          <button id="signupTab" type="button">Sign up</button>
+        </div>
+        <form id="authForm">
+          <label for="username">Username</label>
+          <input id="username" autocomplete="username" placeholder="Enter your username" required minlength="3" />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6" />
+          <div id="authError" class="error" role="alert"></div>
+          <button id="authSubmit" class="btn wide" type="submit">Log in</button>
+        </form>
+        <p class="hint">Demo account system: accounts are stored only in this browser. Add a secure backend before publishing a real service.</p>
       </div>
     </section>
 
-    <section class="wrap section" id="games">
-      <h2>Choose your game</h2>
-      <p class="sub">Select a game to launch your streaming session.</p>
-      <div class="cards">
-        <article class="card"><h3>Game 01</h3><div class="free">FREE</div><p>Play your first game on CloudPlay BD.</p><button class="btn" onclick="launchGame('Game 01')">Play Now</button></article>
-        <article class="card"><h3>Game 02</h3><div class="free">FREE</div><p>Choose another game from the collection.</p><button class="btn" onclick="launchGame('Game 02')">Play Now</button></article>
-        <article class="card"><h3>Game 03</h3><div class="free">FREE</div><p>More games can be added by the host admin.</p><button class="btn" onclick="launchGame('Game 03')">Play Now</button></article>
+    <section id="dashboard" class="hidden">
+      <div class="welcome">
+        <div><div class="eyebrow">Player dashboard</div><h1>Welcome back, <span id="playerName">Player</span> 👋</h1><p class="sub" style="margin:0">Your setup is ready. Make tonight a gaming night.</p></div>
+        <div class="status"><i class="dot"></i> Dashboard online</div>
       </div>
-      <div class="notice" id="launchNotice" role="status">Streaming is not connected to this page yet. The host must configure a browser-compatible streaming link before Play Now can start a game. Moonlight/Sunshine setup on its own does not automatically make a browser stream.</div>
-    </section>
-
-    <section class="wrap section" id="how">
-      <h2>How to play</h2>
-      <p class="sub">A simple three-step experience.</p>
-      <div class="how">
-        <div class="step"><b>01 — Choose</b><p>Pick a game from the games section.</p></div>
-        <div class="step"><b>02 — Connect</b><p>Open the configured streaming session and connect your controller or keyboard.</p></div>
-        <div class="step"><b>03 — Play</b><p>Enjoy your session. Access is currently free.</p></div>
+      <div class="grid">
+        <section class="panel hero">
+          <div class="eyebrow">Your next adventure</div>
+          <h2>Game time starts now.</h2>
+          <p>Launch your Moonlight Web session and enjoy your games from this dashboard.</p>
+          <button id="playBtn" class="play">▶ &nbsp; Play Game</button>
+        </section>
+        <section class="panel">
+          <div class="section-title"><h3>Your gaming stats</h3><span>✦</span></div>
+          <div class="stats">
+            <div class="stat"><small>Total playtime</small><strong id="totalTime">0h 00m</strong></div>
+            <div class="stat"><small>This session</small><strong id="sessionTime">00:00</strong></div>
+            <div class="stat"><small>Games launched</small><strong id="launchCount">0</strong></div>
+            <div class="stat"><small>Player status</small><strong style="font-size:18px;color:var(--good)">Ready</strong></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="section-title"><h3>Moonlight Web connection</h3><span class="small">Remote play</span></div>
+          <div class="connection">
+            <div><label for="moonlightUrl">Moonlight Web address</label><input id="moonlightUrl" type="url" placeholder="https://your-moonlight-web-address" /></div>
+            <button id="saveUrl" class="btn">Save connection</button>
+            <div id="connectionStatus" class="small">No connection address saved yet.</div>
+            <p class="small">Enter the URL of your own Moonlight Web client. Your host PC must be configured and reachable. This page does not install or host Moonlight.</p>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="section-title"><h3>Recent activity</h3><span class="small">On this browser</span></div>
+          <div class="activity"><div><b>Dashboard opened</b><br><span>Welcome back</span></div><span>Now</span></div>
+          <div class="activity"><div><b>Playtime tracker</b><br><span>Tracks time while dashboard is open</span></div><span>Live</span></div>
+          <div class="activity"><div><b>Moonlight Web</b><br><span id="activityConnection">Not connected</span></div><span>Setup</span></div>
+        </section>
       </div>
     </section>
+    <footer class="footer">NIGHTPLAY · Made for your gaming setup</footer>
   </main>
-  <footer class="wrap footer">© 2026 CloudPlay BD. All rights reserved. <span style="float:right">Free gaming access</span></footer>
-  <script>
-    // Add your real browser-streaming URL here after your streaming service is configured.
-    // Example: const STREAM_URL = 'https://your-streaming-domain.example';
-    const STREAM_URL = '';
-    function launchGame(gameName){
-      if(STREAM_URL.trim()){
-        window.open(STREAM_URL, '_blank', 'noopener,noreferrer');
-      } else {
-        document.getElementById('launchNotice').textContent = gameName + ' is selected. The website is now free, but the actual browser-streaming connection still needs to be configured by the host admin.';
-        document.getElementById('launchNotice').scrollIntoView({behavior:'smooth',block:'center'});
-      }
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let mode = 'login', user = null, startedAt = Date.now(), sessionSeconds = 0, timer;
+  const getUsers = () => { try { return JSON.parse(localStorage.getItem('nightplay_users') || '{}'); } catch { return {}; } };
+  const setMode = next => {
+    mode = next;
+    $('loginTab').classList.toggle('active', mode === 'login');
+    $('signupTab').classList.toggle('active', mode === 'signup');
+    $('authSubmit').textContent = mode === 'login' ? 'Log in' : 'Create account';
+    $('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+    $('authError').textContent = '';
+  };
+  $('loginTab').addEventListener('click', () => setMode('login'));
+  $('signupTab').addEventListener('click', () => setMode('signup'));
+
+  function enter(name) {
+    user = name;
+    $('authView').classList.add('hidden');
+    $('dashboard').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    $('playerName').textContent = name;
+    const stats = JSON.parse(localStorage.getItem('nightplay_stats_' + name) || '{"seconds":0,"launches":0}');
+    $('launchCount').textContent = stats.launches;
+    sessionSeconds = 0;
+    startedAt = Date.now();
+    clearInterval(timer);
+    timer = setInterval(() => {
+      sessionSeconds = Math.floor((Date.now() - startedAt) / 1000);
+      $('sessionTime').textContent = String(Math.floor(sessionSeconds/60)).padStart(2,'0') + ':' + String(sessionSeconds%60).padStart(2,'0');
+      const total = stats.seconds + sessionSeconds;
+      $('totalTime').textContent = Math.floor(total/3600) + 'h ' + String(Math.floor(total%3600/60)).padStart(2,'0') + 'm';
+    }, 1000);
+    const saved = localStorage.getItem('nightplay_moonlight_url') || '';
+    $('moonlightUrl').value = saved;
+    showConnection(saved);
+  }
+  function savePlaytime() {
+    if (!user) return;
+    const all = JSON.parse(localStorage.getItem('nightplay_stats_' + user) || '{"seconds":0,"launches":0}');
+    all.seconds += Math.floor((Date.now() - startedAt) / 1000);
+    localStorage.setItem('nightplay_stats_' + user, JSON.stringify(all));
+    startedAt = Date.now();
+  }
+  $('authForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('username').value.trim(), pass = $('password').value;
+    const users = getUsers();
+    if (mode === 'signup') {
+      if (users[name]) { $('authError').textContent = 'That username already exists.'; return; }
+      users[name] = pass; localStorage.setItem('nightplay_users', JSON.stringify(users));
+      localStorage.setItem('nightplay_stats_' + name, '{"seconds":0,"launches":0}');
+    } else if (users[name] !== pass) {
+      $('authError').textContent = 'Incorrect username or password. Create an account if this is your first visit.'; return;
     }
-  </script>
+    enter(name);
+  });
+  function showConnection(url) {
+    const ok = Boolean(url);
+    $('connectionStatus').textContent = ok ? 'Saved: ' + url : 'No connection address saved yet.';
+    $('activityConnection').textContent = ok ? 'Address saved' : 'Not connected';
+  }
+  $('saveUrl').addEventListener('click', () => {
+    const value = $('moonlightUrl').value.trim();
+    if (value && !/^https?:\/\//i.test(value)) { $('connectionStatus').textContent = 'Please enter a valid address beginning with https:// or http://'; return; }
+    localStorage.setItem('nightplay_moonlight_url', value);
+    showConnection(value);
+  });
+  $('playBtn').addEventListener('click', () => {
+    const url = localStorage.getItem('nightplay_moonlight_url');
+    if (!url) { $('connectionStatus').textContent = 'Add and save your Moonlight Web address first.'; $('moonlightUrl').focus(); return; }
+    const stats = JSON.parse(localStorage.getItem('nightplay_stats_' + user) || '{"seconds":0,"launches":0}');
+    stats.launches += 1; localStorage.setItem('nightplay_stats_' + user, JSON.stringify(stats));
+    $('launchCount').textContent = stats.launches;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+  $('logoutBtn').addEventListener('click', () => {
+    savePlaytime(); clearInterval(timer); user = null;
+    $('dashboard').classList.add('hidden'); $('authView').classList.remove('hidden'); $('logoutBtn').classList.add('hidden');
+    $('password').value = '';
+  });
+  window.addEventListener('beforeunload', savePlaytime);
+})();
+</script>
 </body>
 </html>
