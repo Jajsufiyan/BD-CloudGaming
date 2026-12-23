@@ -1,248 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d18" />
-  <title>NightPlay — Gaming Dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>NightPlay — Cloud Gaming</title>
   <style>
-    :root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#26354c;--text:#eef4ff;--muted:#9aabc4;--accent:#7c5cff;--cyan:#36d9ff;--good:#45df9a}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#26315d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-    button,input{font:inherit} button{cursor:pointer;border:0;color:white;font-weight:700;transition:.2s} button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:disabled{cursor:not-allowed;transform:none;filter:none}
-    .hidden{display:none!important}.shell{max-width:1180px;margin:auto;padding:24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
-    .brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--cyan)}.top-actions{display:flex;align-items:center;gap:12px}
-    .pill{padding:8px 13px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:13px}
-    .btn{padding:11px 17px;border-radius:12px;background:linear-gradient(120deg,var(--accent),#4c8cff);box-shadow:0 8px 25px #654cff35}.btn.secondary{background:#202d42;box-shadow:none;border:1px solid var(--line)}
-    .auth-wrap{min-height:75vh;display:grid;place-items:center}.auth-card{width:min(440px,100%);padding:30px;background:#111827eF;border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 80px #0008}
-    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0 12px}.sub{color:var(--muted);margin:0 0 24px}.tabs{display:flex;background:#0b1220;padding:5px;border-radius:12px;margin:20px 0}.tabs button{flex:1;background:transparent;color:var(--muted);padding:9px;border-radius:9px}.tabs button.active{background:#26334b;color:white}
-    label{display:block;font-size:13px;color:#c1cee0;margin:14px 0 6px}input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#0b1220;color:white;border-radius:11px;outline:none}input:focus{border-color:var(--cyan)}
-    .wide{width:100%;margin-top:20px;padding:13px}.hint{font-size:12px;color:var(--muted);margin-top:14px}.error{color:#ff9292;font-size:13px;min-height:20px;margin-top:8px}
-    .welcome{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
-    .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
-    .hero{position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(100deg,#111827 20%,#172b4b 100%)}.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:7%;top:-65px;background:radial-gradient(circle,#36d9ff55,transparent 67%);animation:float 5s ease-in-out infinite}.hero>*{position:relative}
-    @keyframes float{50%{transform:translateY(18px) scale(1.08)}} @keyframes pulse{50%{box-shadow:0 0 0 10px #45df9a12}}
-    .hero h2{font-size:30px;margin:8px 0}.hero p{max-width:470px;color:var(--muted);margin:0 0 18px}.play{width:max-content;padding:14px 24px;background:linear-gradient(120deg,#7657ff,#26b8ed);border-radius:13px;font-size:16px}
-    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#0c1422;border:1px solid var(--line);padding:17px;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;font-variant-numeric:tabular-nums}
-    .status{display:inline-flex;align-items:center;gap:8px;color:var(--good);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
-    .section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.section-title h3{margin:0;font-size:17px}
-    .connection{display:grid;gap:12px}.connection input{margin-top:5px}.connection .btn{width:100%}.small{font-size:12px;color:var(--muted)}
-    .activity{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #253248}.activity:last-child{border:0}.activity b{font-size:14px}.activity span{color:var(--muted);font-size:12px}
-    .footer{color:#71819a;text-align:center;font-size:12px;padding:28px 0 10px}
-    @media(max-width:760px){.shell{padding:16px}.grid{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}.topbar{margin-bottom:24px}.hero{min-height:245px}.auth-card{padding:23px}.top-actions .pill{display:none}}
+    :root{--bg:#080d18;--panel:#111a2b;--panel2:#162238;--line:#263650;--text:#edf4ff;--muted:#9aabc4;--cyan:#62e6ff;--purple:#9b83ff;--green:#61e3a2;--danger:#ff7185}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#19264a 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#172a3a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer;border:0} .wrap{max-width:1120px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{font-size:24px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--cyan)}.status{color:var(--green);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}.panel{background:linear-gradient(145deg,rgba(22,34,56,.96),rgba(14,22,38,.96));border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 60px #0003}
+    .eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-3px;margin:12px 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:560px}
+    .pill{display:inline-flex;border:1px solid #31506b;background:#132a3a;color:var(--cyan);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}
+    .timerbox{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:245px}.time{font-size:clamp(42px,7vw,64px);font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}.timerlabel{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{padding:12px 18px;border-radius:12px;font-weight:800;background:linear-gradient(100deg,var(--cyan),#83b7ff);color:#07111e}.btn.secondary{background:#1d2b43;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:42px 0 16px}.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.7px}.sectionhead p{margin:0;color:var(--muted);font-size:13px}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{position:relative}.plan h3{margin:0 0 5px;font-size:18px}.price{font-size:35px;font-weight:900;letter-spacing:-1px;margin:12px 0 0}.duration{color:var(--cyan);font-weight:800}.plan ul{padding-left:18px;color:var(--muted);font-size:13px;min-height:75px}.plan .btn{width:100%;margin-top:8px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;background:#0b1423;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}input:focus{border-color:var(--cyan)}
+    .notice{border:1px solid #574c2a;background:#292414;color:#f6df9a;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:18px}.success{color:var(--green)}.error{color:var(--danger)}.hidden{display:none!important}
+    .accountrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.balance{font-size:28px;font-weight:900}.small{font-size:12px;color:var(--muted)}footer{padding:32px 0 10px;color:#72839d;text-align:center;font-size:12px}
+    @media(max-width:760px){.hero,.two{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.wrap{padding:16px}header{margin-bottom:26px}.panel{padding:20px}.sectionhead{margin-top:30px}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand">NIGHT<span>PLAY</span> ✦</div>
-      <div class="top-actions">
-        <span class="pill">☾ Your gaming space</span>
-        <button id="logoutBtn" class="btn secondary hidden">Log out</button>
-      </div>
-    </header>
+<div class="wrap">
+  <header>
+    <div class="brand">NIGHT<span>PLAY</span></div>
+    <div class="status">● CLOUD GAMING PORTAL</div>
+  </header>
 
-    <section id="authView" class="auth-wrap">
-      <div class="auth-card">
-        <div class="eyebrow">Welcome to your game zone</div>
-        <h1>Ready to play?</h1>
-        <p class="sub">Sign in and jump into your personal gaming dashboard.</p>
-        <div class="tabs">
-          <button id="loginTab" class="active" type="button">Log in</button>
-          <button id="signupTab" type="button">Sign up</button>
-        </div>
-        <form id="authForm">
-          <label for="username">Username</label>
-          <input id="username" autocomplete="username" placeholder="Enter your username" required minlength="3" />
-          <label for="password">Password</label>
-          <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6" />
-          <div id="authError" class="error" role="alert"></div>
-          <button id="authSubmit" class="btn wide" type="submit">Log in</button>
-        </form>
-        <p class="hint">Demo account system: accounts are stored only in this browser. Add a secure backend before publishing a real service.</p>
+  <section class="hero">
+    <div class="panel">
+      <div class="eyebrow">Your gaming session starts here</div>
+      <h1>Play more.<br><span style="color:var(--cyan)">Wait less.</span></h1>
+      <p>Sign in, check your playtime, top up your wallet and launch your available game session.</p>
+      <span class="pill">15-minute first-account trial</span>
+      <div class="actions">
+        <button class="btn" id="playBtn" disabled>Sign in to play</button>
+        <button class="btn secondary" id="accountBtn">Login / Sign up</button>
       </div>
-    </section>
+    </div>
+    <div class="panel timerbox">
+      <div class="timerlabel">YOUR REMAINING PLAYTIME</div>
+      <div class="time" id="timer">--:--</div>
+      <div class="timerlabel" id="timerState">Sign in to view your balance</div>
+    </div>
+  </section>
 
-    <section id="dashboard" class="hidden">
-      <div class="welcome">
-        <div><div class="eyebrow">Player dashboard</div><h1>Welcome back, <span id="playerName">Player</span> 👋</h1><p class="sub" style="margin:0">Your setup is ready. Make tonight a gaming night.</p></div>
-        <div class="status"><i class="dot"></i> Dashboard online</div>
-      </div>
-      <div class="grid">
-        <section class="panel hero">
-          <div class="eyebrow">Your next adventure</div>
-          <h2>Game time starts now.</h2>
-          <p>Launch your Moonlight Web session and enjoy your games from this dashboard.</p>
-          <button id="playBtn" class="play">▶ &nbsp; Play Game</button>
-        </section>
-        <section class="panel">
-          <div class="section-title"><h3>Your gaming stats</h3><span>✦</span></div>
-          <div class="stats">
-            <div class="stat"><small>Total playtime</small><strong id="totalTime">0h 00m</strong></div>
-            <div class="stat"><small>This session</small><strong id="sessionTime">00:00</strong></div>
-            <div class="stat"><small>Games launched</small><strong id="launchCount">0</strong></div>
-            <div class="stat"><small>Player status</small><strong style="font-size:18px;color:var(--good)">Ready</strong></div>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="section-title"><h3>Moonlight Web connection</h3><span class="small">Remote play</span></div>
-          <div class="connection">
-            <div class="status"><i class="dot"></i> Private connection configured</div>
-            <div id="connectionStatus" class="small">Moonlight Web is ready to launch.</div>
-            <p class="small">Your streaming connection is configured privately.</p>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="section-title"><h3>Free playtime</h3><span class="small">15-minute starter access</span></div>
-          <div class="stat">
-            <small>Time remaining</small>
-            <strong id="freeTime">15:00</strong>
-          </div>
-          <p class="small" id="playNotice">Your free time starts when you first press Play Game.</p>
-          <div class="section-title" style="margin-top:20px"><h3>bKash payment</h3><span class="small">Manual verification</span></div>
-          <div class="connection">
-            <div class="stat"><small>Send Money to this bKash number</small><strong style="font-size:22px">01941409077</strong></div>
-            <label for="payAmount">Amount sent (BDT)</label>
-            <input id="payAmount" type="number" min="1" step="1" placeholder="Enter amount" />
-            <label for="trxId">bKash Transaction ID</label>
-            <input id="trxId" type="text" placeholder="Enter TrxID after sending" />
-            <button id="submitPayment" class="btn">Submit payment details</button>
-            <div id="paymentStatus" class="small">After sending money, submit your amount and TrxID for manual checking.</div>
-            <p class="small">Payment is not automatic. A submitted TrxID does not unlock extra time until the site owner verifies the payment.</p>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="section-title"><h3>Recent activity</h3><span class="small">On this browser</span></div>
-          <div class="activity"><div><b>Dashboard opened</b><br><span>Welcome back</span></div><span>Now</span></div>
-          <div class="activity"><div><b>Playtime tracker</b><br><span>Tracks time while dashboard is open</span></div><span>Live</span></div>
-          <div class="activity"><div><b>Moonlight Web</b><br><span id="activityConnection">Not connected</span></div><span>Setup</span></div>
-        </section>
-      </div>
-    </section>
-    <footer class="footer">NIGHTPLAY · Made for your gaming setup</footer>
-  </main>
+  <section id="accountSection" class="panel hidden" style="margin-top:18px">
+    <div class="sectionhead" style="margin:0 0 10px"><h2>Account access</h2><p>Secure account required</p></div>
+    <div class="two">
+      <form id="loginForm">
+        <h3>Login</h3>
+        <div class="field"><label>Email</label><input type="email" id="loginEmail" autocomplete="username" required></div>
+        <div class="field"><label>Password</label><input type="password" id="loginPassword" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <form id="signupForm">
+        <h3>Create account</h3>
+        <div class="field"><label>Email</label><input type="email" id="signupEmail" autocomplete="email" required></div>
+        <div class="field"><label>Password (at least 8 characters)</label><input type="password" id="signupPassword" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">Sign up & claim trial</button>
+      </form>
+    </div>
+    <p id="authMessage" class="small" role="status"></p>
+  </section>
+
+  <section id="dashboard" class="panel hidden" style="margin-top:18px">
+    <div class="accountrow">
+      <div><div class="small">SIGNED IN AS</div><strong id="userEmail">—</strong></div>
+      <div><div class="small">AVAILABLE PLAYTIME</div><div class="balance" id="balance">—</div></div>
+      <button class="btn secondary" id="logoutBtn">Logout</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="startBtn">Start gaming session</button>
+      <button class="btn secondary" id="refreshBtn">Refresh balance</button>
+    </div>
+    <p id="dashboardMessage" class="small" role="status"></p>
+  </section>
+
+  <div class="sectionhead"><div><h2>Choose your top-up</h2><p>Playtime is added after payment verification.</p></div></div>
+  <section class="plans">
+    <article class="panel plan">
+      <h3>Starter</h3><div class="price">৳50</div><div class="duration">1.5 hours · 90 minutes</div>
+      <ul><li>Full gaming access</li><li>90 minutes added to wallet</li><li>One session at a time</li></ul>
+      <button class="btn topup" data-plan="p50">Top up ৳50</button>
+    </article>
+    <article class="panel plan">
+      <h3>Gamer</h3><div class="price">৳100</div><div class="duration">3 hours · 180 minutes</div>
+      <ul><li>Full gaming access</li><li>180 minutes added to wallet</li><li>One session at a time</li></ul>
+      <button class="btn topup" data-plan="p100">Top up ৳100</button>
+    </article>
+    <article class="panel plan">
+      <h3>Pro</h3><div class="price">৳200</div><div class="duration">6 hours · 360 minutes</div>
+      <ul><li>Full gaming access</li><li>360 minutes added to wallet</li><li>One session at a time</li></ul>
+      <button class="btn topup" data-plan="p200">Top up ৳200</button>
+    </article>
+  </section>
+
+  <section id="paymentSection" class="panel hidden" style="margin-top:18px">
+    <div class="sectionhead" style="margin:0 0 8px"><h2>bKash top-up</h2><p>Manual payment request</p></div>
+    <p>Send the exact plan amount to this bKash number:</p>
+    <div class="accountrow"><div class="balance" style="color:#ff91bb">01941409077</div><button class="btn secondary" id="copyNumber">Copy number</button></div>
+    <form id="paymentForm">
+      <div class="field"><label>Selected plan</label><input id="selectedPlan" readonly></div>
+      <div class="field"><label>Your bKash transaction ID (TrxID)</label><input id="trxId" required placeholder="Enter the transaction ID"></div>
+      <button class="btn" type="submit">Submit payment for verification</button>
+    </form>
+    <p class="small">Do not send your bKash PIN or OTP. Playtime is credited only after the server verifies the payment.</p>
+    <p id="paymentMessage" class="small" role="status"></p>
+  </section>
+
+  <div class="notice">Important: This GitHub Pages index is the website interface only. Secure login, one-time free-trial grants, wallet balances, payment verification, streaming access and automatic Windows game/session shutdown require a backend and a secured Windows host controller. Do not put your private Moonlight/Sunshine stream URL or server password in this HTML file.</div>
+  <footer>© NightPlay · Cloud Gaming Portal</footer>
+</div>
+
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const MOONLIGHT_URL = 'https://stream.moonlightweb.top/ghvjpzrr08vdrwt1x140qtseme';
-  const FREE_SECONDS = 15 * 60;
-  let mode = 'login', user = null, startedAt = Date.now(), sessionSeconds = 0, timer, playTimer = null, freeRemaining = FREE_SECONDS, freeStarted = false;
-  const getUsers = () => { try { return JSON.parse(localStorage.getItem('nightplay_users') || '{}'); } catch { return {}; } };
-  const setMode = next => {
-    mode = next;
-    $('loginTab').classList.toggle('active', mode === 'login');
-    $('signupTab').classList.toggle('active', mode === 'signup');
-    $('authSubmit').textContent = mode === 'login' ? 'Log in' : 'Create account';
-    $('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-    $('authError').textContent = '';
-  };
-  $('loginTab').addEventListener('click', () => setMode('login'));
-  $('signupTab').addEventListener('click', () => setMode('signup'));
-
-  function enter(name) {
-    user = name;
-    $('authView').classList.add('hidden');
-    $('dashboard').classList.remove('hidden');
-    $('logoutBtn').classList.remove('hidden');
-    $('playerName').textContent = name;
-    const stats = JSON.parse(localStorage.getItem('nightplay_stats_' + name) || '{"seconds":0,"launches":0}');
-    $('launchCount').textContent = stats.launches;
-    sessionSeconds = 0;
-    startedAt = Date.now();
-    clearInterval(timer);
-    timer = setInterval(() => {
-      sessionSeconds = Math.floor((Date.now() - startedAt) / 1000);
-      $('sessionTime').textContent = String(Math.floor(sessionSeconds/60)).padStart(2,'0') + ':' + String(sessionSeconds%60).padStart(2,'0');
-      const total = stats.seconds + sessionSeconds;
-      $('totalTime').textContent = Math.floor(total/3600) + 'h ' + String(Math.floor(total%3600/60)).padStart(2,'0') + 'm';
-    }, 1000);
-    const freeKey = 'nightplay_free_' + name;
-    const freeData = JSON.parse(localStorage.getItem(freeKey) || '{"remaining":900,"started":false}');
-    freeRemaining = Math.max(0, Number(freeData.remaining) || 0);
-    freeStarted = Boolean(freeData.started);
-    renderFreeTime();
-    showConnection();
-  }
-  function savePlaytime() {
-    if (!user) return;
-    const all = JSON.parse(localStorage.getItem('nightplay_stats_' + user) || '{"seconds":0,"launches":0}');
-    all.seconds += Math.floor((Date.now() - startedAt) / 1000);
-    localStorage.setItem('nightplay_stats_' + user, JSON.stringify(all));
-    startedAt = Date.now();
-  }
-  $('authForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = $('username').value.trim(), pass = $('password').value;
-    const users = getUsers();
-    if (mode === 'signup') {
-      if (users[name]) { $('authError').textContent = 'That username already exists.'; return; }
-      users[name] = pass; localStorage.setItem('nightplay_users', JSON.stringify(users));
-      localStorage.setItem('nightplay_stats_' + name, '{"seconds":0,"launches":0}');
-    } else if (users[name] !== pass) {
-      $('authError').textContent = 'Incorrect username or password. Create an account if this is your first visit.'; return;
-    }
-    enter(name);
-  });
-  function showConnection() {
-    $('connectionStatus').textContent = 'Moonlight Web is configured.';
-    $('activityConnection').textContent = 'Private connection ready';
-  }
-  function persistFreeTime() {
-    if (!user) return;
-    localStorage.setItem('nightplay_free_' + user, JSON.stringify({remaining: freeRemaining, started: freeStarted}));
-  }
-  function renderFreeTime() {
-    const m = Math.floor(freeRemaining / 60), s = freeRemaining % 60;
-    $('freeTime').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    $('playBtn').disabled = freeRemaining <= 0;
-    $('playBtn').style.opacity = freeRemaining <= 0 ? '.45' : '1';
-    $('playBtn').textContent = freeRemaining <= 0 ? 'Free time ended' : '▶  Play Game';
-    $('playNotice').textContent = freeRemaining > 0
-      ? (freeStarted ? 'Your 15-minute free allowance is counting down.' : 'Your free 15 minutes start when you press Play Game.')
-      : 'Your free allowance has ended. Submit payment details for manual verification.';
-  }
-  function startFreeCountdown() {
-    if (playTimer) return;
-    freeStarted = true;
-    persistFreeTime();
-    playTimer = setInterval(() => {
-      freeRemaining = Math.max(0, freeRemaining - 1);
-      renderFreeTime();
-      persistFreeTime();
-      if (freeRemaining <= 0) {
-        clearInterval(playTimer); playTimer = null;
-        $('paymentStatus').textContent = 'Free time ended. Submit your bKash payment details for manual verification.';
-      }
-    }, 1000);
-  }
-  $('submitPayment').addEventListener('click', () => {
-    const amount = Number($('payAmount').value);
-    const trx = $('trxId').value.trim();
-    if (!Number.isFinite(amount) || amount <= 0 || !trx) {
-      $('paymentStatus').textContent = 'Please enter the amount and bKash TrxID.';
-      return;
-    }
-    const requests = JSON.parse(localStorage.getItem('nightplay_payment_requests') || '[]');
-    requests.push({user, amount, trx, submittedAt: new Date().toISOString(), status:'pending'});
-    localStorage.setItem('nightplay_payment_requests', JSON.stringify(requests));
-    $('paymentStatus').textContent = 'Payment details submitted on this browser. Status: pending manual verification.';
-    $('payAmount').value = ''; $('trxId').value = '';
-  });
-  $('playBtn').addEventListener('click', () => {
-    if (freeRemaining <= 0) { renderFreeTime(); return; }
-    const popup = window.open(MOONLIGHT_URL, '_blank', 'noopener,noreferrer');
-    if (!popup) $('connectionStatus').textContent = 'Allow pop-ups to open your Moonlight session.';
-    if (!freeStarted) startFreeCountdown();
-    const stats = JSON.parse(localStorage.getItem('nightplay_stats_' + user) || '{"seconds":0,"launches":0}');
-    stats.launches += 1; localStorage.setItem('nightplay_stats_' + user, JSON.stringify(stats));
-    $('launchCount').textContent = stats.launches;
-  });
-  $('logoutBtn').addEventListener('click', () => {
-    savePlaytime(); persistFreeTime(); clearInterval(timer); clearInterval(playTimer); playTimer = null; user = null;
-    $('dashboard').classList.add('hidden'); $('authView').classList.remove('hidden'); $('logoutBtn').classList.add('hidden');
-    $('password').value = '';
-  });
-  window.addEventListener('beforeunload', savePlaytime);
-})();
+/*
+  BACKEND CONTRACT — configure your API server before production.
+  Expected endpoints:
+    POST /api/auth/signup       { email, password } -> { token, user, balanceSeconds, trialGranted }
+    POST /api/auth/login        { email, password } -> { token, user, balanceSeconds }
+    GET  /api/wallet            -> { balanceSeconds }
+    POST /api/session/start     -> { sessionId, expiresAt } (server reserves/debits time)
+    GET  /api/session/status    -> { active, remainingSeconds, expired }
+    POST /api/payments/bkash    { planId, trxId } -> { status: "pending" }
+    POST /api/auth/logout
+  The backend must enforce expiry and tell the Windows host controller to stop the
+  authorized game and revoke/disconnect the stream. Never trust this browser timer.
+  Serve this site and API over HTTPS; use secure, HttpOnly, SameSite cookies in production.
+*/
+const API_BASE = ""; // Example: "https://api.yourdomain.com"
+const $ = (id) => document.getElementById(id);
+let token = null, remaining = 0, timerInterval = null, selectedPlanId = null;
+const plans = {
+  p50: {label:"৳50 — 1.5 hours (90 minutes)", amount:50, minutes:90},
+  p100:{label:"৳100 — 3 hours (180 minutes)", amount:100, minutes:180},
+  p200:{label:"৳200 — 6 hours (360 minutes)", amount:200, minutes:360}
+};
+async function api(path, options={}) {
+  const headers = {"Content-Type":"application/json", ...(options.headers||{})};
+  if (token) headers.Authorization = "Bearer " + token;
+  const response = await fetch(API_BASE + path, {...options, headers, credentials:"include"});
+  const data = await response.json().catch(()=>({}));
+  if (!response.ok) throw new Error(data.message || "Request failed. Check your backend.");
+  return data;
+}
+function showMessage(id, message, error=false){$(id).textContent=message;$(id).className=error?"small error":"small success";}
+function formatTime(seconds){
+  seconds=Math.max(0,Math.floor(seconds));
+  const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
+  return h ? `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function renderAccount(user){
+  $("accountSection").classList.add("hidden");$("dashboard").classList.remove("hidden");
+  $("userEmail").textContent=user?.email||"Signed-in user";
+  $("playBtn").disabled=false;$("playBtn").textContent="Start gaming";
+}
+function setBalance(seconds){
+  remaining=Math.max(0,Number(seconds)||0);
+  $("balance").textContent=Math.floor(remaining/60)+" min";
+  $("timer").textContent=formatTime(remaining);
+  $("timerState").textContent=remaining>0?"Available playtime":"No playtime available";
+  $("playBtn").disabled=remaining<=0;
+}
+async function refreshBalance(){
+  const data=await api("/api/wallet");
+  setBalance(data.balanceSeconds);
+}
+function showLogin(){ $("accountSection").classList.toggle("hidden"); $("accountSection").scrollIntoView({behavior:"smooth",block:"center"}); }
+$("accountBtn").addEventListener("click",showLogin);
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();try{
+    const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:$("loginEmail").value,password:$("loginPassword").value})});
+    token=d.token||null;renderAccount(d.user);setBalance(d.balanceSeconds);showMessage("authMessage","Login successful.");
+  }catch(err){showMessage("authMessage",err.message,true);}
+});
+$("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();try{
+    const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({email:$("signupEmail").value,password:$("signupPassword").value})});
+    token=d.token||null;renderAccount(d.user);setBalance(d.balanceSeconds);showMessage("authMessage",d.trialGranted?"Account created. Your one-time 15-minute trial is ready.":"Account created.");
+  }catch(err){showMessage("authMessage",err.message,true);}
+});
+async function startSession(){
+  try{
+    const d=await api("/api/session/start",{method:"POST",body:JSON.stringify({})});
+    if(!d.sessionId)throw new Error("Server did not return a session ID.");
+    $("dashboardMessage").textContent="Session started. Connecting to your authorized stream…";
+    // Stream URL should be delivered only by the authenticated backend, not hardcoded here.
+    // Add your approved player/embed integration after the backend returns a short-lived URL.
+    if(d.streamUrl){ $("dashboardMessage").textContent="Session authorized. Connect your approved streaming player here."; }
+    if(d.expiresAt){remaining=Math.max(0,Math.floor((new Date(d.expiresAt).getTime()-Date.now())/1000));}
+    if(timerInterval)clearInterval(timerInterval);
+    timerInterval=setInterval(async()=>{
+      try{
+        const s=await api("/api/session/status");
+        setBalance(s.remainingSeconds);
+        if(!s.active||s.expired||s.remainingSeconds<=0){
+          clearInterval(timerInterval);timerInterval=null;
+          $("dashboardMessage").textContent="Your time has ended. Your server must terminate the game and disconnect the stream. Returning to dashboard.";
+          $("timerState").textContent="Session ended";
+          $("playBtn").disabled=true;
+          await refreshBalance().catch(()=>{});
+        }
+      }catch(err){$("dashboardMessage").textContent="Could not confirm session status. The server must enforce expiry independently.";}
+    },2000);
+  }catch(err){showMessage("dashboardMessage",err.message,true);}
+}
+$("startBtn").addEventListener("click",startSession);
+$("playBtn").addEventListener("click",()=>{if(token)startSession();else showLogin();});
+$("refreshBtn").addEventListener("click",()=>refreshBalance().catch(e=>showMessage("dashboardMessage",e.message,true)));
+$("logoutBtn").addEventListener("click",async()=>{
+  try{await api("/api/auth/logout",{method:"POST"});}catch(e){}
+  token=null;if(timerInterval)clearInterval(timerInterval);
+  $("dashboard").classList.add("hidden");$("playBtn").disabled=true;$("playBtn").textContent="Sign in to play";
+  $("timer").textContent="--:--";$("timerState").textContent="Sign in to view your balance";
+});
+document.querySelectorAll(".topup").forEach(btn=>btn.addEventListener("click",()=>{
+  if(!token){showLogin();showMessage("authMessage","Please log in before topping up.",true);return;}
+  selectedPlanId=btn.dataset.plan;$("selectedPlan").value=plans[selectedPlanId].label;
+  $("paymentSection").classList.remove("hidden");$("paymentSection").scrollIntoView({behavior:"smooth"});
+}));
+$("copyNumber").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("01941409077");$("copyNumber").textContent="Copied!";}
+  catch(e){$("copyNumber").textContent="Copy unavailable";}
+});
+$("paymentForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!selectedPlanId)return;
+  try{
+    const d=await api("/api/payments/bkash",{method:"POST",body:JSON.stringify({planId:selectedPlanId,trxId:$("trxId").value.trim()})});
+    showMessage("paymentMessage",d.message||"Payment submitted for verification. Time will be added after confirmation.");
+    $("trxId").value="";
+  }catch(err){showMessage("paymentMessage",err.message,true);}
+});
 </script>
 </body>
 </html>
