@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>BD_CLOUDGAMING</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--line:#263852;--muted:#9aabc3;--blue:#4b8cff;--cyan:#31d8e7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18365d 0,transparent 36%),var(--bg);color:#f5f8ff;font:15px system-ui,Arial,sans-serif}
+a{text-decoration:none;color:inherit}.wrap{width:min(1220px,calc(100% - 36px));margin:auto}
+header{height:70px;border-bottom:1px solid #ffffff16;background:#080d18ed;position:sticky;top:0;z-index:3}
+nav{height:100%;display:flex;align-items:center;gap:25px}.brand{font-weight:950;font-size:20px;white-space:nowrap}.brand span{color:var(--cyan)}.links{display:flex;gap:22px;color:var(--muted);font-weight:650}.links a:hover{color:#fff}.right{margin-left:auto;display:flex;gap:9px;align-items:center}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;cursor:pointer}.btn.alt{background:#ffffff0d;border:1px solid var(--line)}.btn:hover{filter:brightness(1.12)}
+.hero{padding:55px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:25px;align-items:center}.kicker{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(39px,5vw,64px);line-height:1.02;margin:13px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.7;font-size:16px;max-width:570px}.hero-art{border:1px solid #315d91;border-radius:22px;min-height:220px;padding:25px;background:linear-gradient(135deg,#174c7e,#17213b 65%,#172d42);display:flex;flex-direction:column;justify-content:space-between}.hero-art .big{font-size:35px;font-weight:950;line-height:1.1}.chip{font-size:11px;font-weight:850;color:#d7fbff;background:#ffffff18;border-radius:99px;padding:8px 11px;width:max-content}
+.toolbar{display:flex;gap:10px;margin:18px 0 28px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--blue)}
+.heading{display:flex;align-items:end;justify-content:space-between;margin:26px 0 16px}.heading h2{margin:0;font-size:23px}.heading p{margin:5px 0 0;color:var(--muted)}.count{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.game{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#17243a,#101827)}.cover{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.cover:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12}.cover:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#080d18aa)}.emoji{font-size:70px;z-index:1}.coverlabel{position:absolute;z-index:2;left:14px;bottom:11px;font-weight:950;font-size:10px;letter-spacing:1.5px;text-shadow:0 2px 8px #000}
+.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.meta{color:var(--muted);font-size:12px}.status{display:inline-block;border-radius:6px;padding:5px 7px;background:#ffffff10;color:#c6d8f1;font-size:10px;font-weight:850;margin-top:9px}.info .btn{width:100%;margin-top:13px}
+.notice{margin:26px 0 42px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:var(--muted);line-height:1.6;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{width:min(410px,100%);background:#111b2d;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 20px 70px #0009}.dialog h2{margin:0 0 6px}.dialog p{color:var(--muted);font-size:13px;margin:0 0 15px}.dialog input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#091221;color:white;margin:6px 0 10px;outline:none}.dialog .btn{width:100%;margin-top:8px}.close{float:right;background:none;border:0;color:white;font-size:23px;cursor:pointer}.switch{color:var(--cyan);cursor:pointer;text-decoration:underline}.msg{font-size:12px;color:#ffd48a;min-height:17px;margin-top:8px}
+@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:175px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:135px}.emoji{font-size:58px}}
+@media(max-width:480px){.wrap{width:calc(100% - 26px)}.brand{font-size:16px}.right .alt{display:none}.grid{gap:9px}.cover{height:108px}.emoji{font-size:48px}.info{padding:11px}.info h3{font-size:13px}.btn{padding:9px 11px;font-size:12px}.hero h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#"><span>BD_</span>CLOUDGAMING</a>
+<div class="links"><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></div>
+<div class="right"><span id="userLabel" style="font-size:12px;color:#b7c8df"></span><button class="btn alt" id="loginBtn" onclick="openAuth('login')">Log in</button><button class="btn" id="signupBtn" onclick="openAuth('signup')">Sign up</button><button class="btn alt" id="logoutBtn" style="display:none" onclick="logout()">Log out</button></div>
+</nav></header>
+<main class="wrap" id="home">
+<section class="hero">
+<div><div class="kicker">BANGLADESH CLOUD GAMING</div><h1>Play more.<br><span>Wait less.</span></h1><p>Welcome to BD_CLOUDGAMING — choose a game and start your gaming session from your browser on PC or mobile.</p><a class="btn" href="#games">Explore games&nbsp; →</a></div>
+<div class="hero-art"><span class="chip">🇧🇩 MADE FOR GAMERS</span><div class="big">Your games.<br>Your screen.<br>Your session.</div><div style="color:#d5e8ff">PC&nbsp; • &nbsp;Mobile&nbsp; • &nbsp;Browser</div></div>
+</section>
+<div class="toolbar"><input class="search" id="search" placeholder="Search games..." oninput="filterGames()"><a class="btn alt" href="#games">All games</a></div>
+<section id="games">
+<div class="heading"><div><h2>Game Library</h2><p>Pick your next adventure.</p></div><div class="count">06 GAMES</div></div>
+<div class="grid" id="gameGrid">
+<article class="game" data-search="gta vice city grand theft auto action open world"><div class="cover" style="background:linear-gradient(135deg,#f09a67,#8c438f)"><div class="emoji">🌴</div><div class="coverlabel">VICE CITY</div></div><div class="info"><h3>GTA: Vice City</h3><div class="meta">Open World • Action</div><span class="status">CLASSIC</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+<article class="game" data-search="gta san andreas grand theft auto action open world"><div class="cover" style="background:linear-gradient(135deg,#d7a84f,#315b55)"><div class="emoji">🚘</div><div class="coverlabel">SAN ANDREAS</div></div><div class="info"><h3>GTA: San Andreas</h3><div class="meta">Open World • Action</div><span class="status">CLASSIC</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+<article class="game" data-search="god of war 1 kratos action adventure"><div class="cover" style="background:linear-gradient(135deg,#b7b9bd,#4d596e)"><div class="emoji">⚔️</div><div class="coverlabel">GOD OF WAR</div></div><div class="info"><h3>God of War 1</h3><div class="meta">Action • Adventure</div><span class="status">PS2 CLASSIC</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+<article class="game" data-search="god of war 2 kratos action adventure"><div class="cover" style="background:linear-gradient(135deg,#c58d55,#533b42)"><div class="emoji">🛡️</div><div class="coverlabel">GOD OF WAR II</div></div><div class="info"><h3>God of War 2</h3><div class="meta">Action • Adventure</div><span class="status">PS2 CLASSIC</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+<article class="game" data-search="god of war chains of olympus psp kratos"><div class="cover" style="background:linear-gradient(135deg,#e0b06b,#784a38)"><div class="emoji">🔥</div><div class="coverlabel">CHAINS OF OLYMPUS</div></div><div class="info"><h3>God of War: Chains of Olympus</h3><div class="meta">Action • Adventure</div><span class="status">PSP CLASSIC</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+<article class="game" data-search="valorant tactical shooter fps riot"><div class="cover" style="background:linear-gradient(135deg,#e84d59,#542d50)"><div class="emoji">🎯</div><div class="coverlabel">VALORANT</div></div><div class="info"><h3>VALORANT</h3><div class="meta">Tactical Shooter • FPS</div><span class="status">FPS</span><a class="btn play" href="#" target="_blank" rel="noopener">▶ Play now</a></div></article>
+</div></section>
+<section id="about" class="notice"><strong style="color:#eaf4ff">About BD_CLOUDGAMING</strong><br>Free-to-browse game portal. Game availability and play performance depend on the connected cloud gaming host and your internet connection. For a smoother session, a stable connection of around 2 Mbps or higher may be needed; actual requirements vary by stream quality.</section>
+</main>
+<footer><div class="wrap">© 2026 BD_CLOUDGAMING · Made for gamers in Bangladesh</div></footer>
+
+<div class="modal" id="authModal" onclick="if(event.target===this)closeAuth()"><div class="dialog">
+<button class="close" onclick="closeAuth()">×</button><h2 id="authTitle">Welcome back</h2><p id="authDesc">Log in to your account.</p>
+<form id="authForm" onsubmit="submitAuth(event)"><input id="authName" placeholder="Your name" autocomplete="name" style="display:none"><input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password" minlength="6" required><button class="btn" id="authSubmit" type="submit">Log in</button></form>
+<div class="msg" id="authMsg"></div><p style="margin-top:12px"><span id="switchText">New here?</span> <span class="switch" id="switchLink" onclick="switchAuth()">Create an account</span></p>
+</div></div>
+<script>
+const STREAM_URL='https://stream.moonlightweb.top/ghvjpzrr08vdrwt1x140qtseme';
+document.querySelectorAll('.play').forEach(a=>a.href=STREAM_URL);
+function filterGames(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.game').forEach(g=>g.style.display=g.dataset.search.includes(q)?'':'none')}
+let authMode='login';
+function openAuth(mode){authMode=mode;renderAuth();document.getElementById('authModal').classList.add('open')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function switchAuth(){authMode=authMode==='login'?'signup':'login';renderAuth()}
+function renderAuth(){const signup=authMode==='signup';document.getElementById('authTitle').textContent=signup?'Create account':'Welcome back';document.getElementById('authDesc').textContent=signup?'Sign up to use the gaming portal.':'Log in to your account.';document.getElementById('authName').style.display=signup?'block':'none';document.getElementById('authName').required=signup;document.getElementById('authPassword').autocomplete=signup?'new-password':'current-password';document.getElementById('authSubmit').textContent=signup?'Create account':'Log in';document.getElementById('switchText').textContent=signup?'Already have an account?':'New here?';document.getElementById('switchLink').textContent=signup?'Log in':'Create an account';document.getElementById('authMsg').textContent=''}
+function submitAuth(e){e.preventDefault();const email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPassword').value,name=document.getElementById('authName').value.trim();let users={};try{users=JSON.parse(localStorage.getItem('bdcg_demo_users')||'{}')}catch(_){}
+if(authMode==='signup'){if(!name){say('Please enter your name.');return}if(users[email]){say('An account with this email already exists.');return}users[email]={name,password:pass};localStorage.setItem('bdcg_demo_users',JSON.stringify(users));localStorage.setItem('bdcg_demo_session',JSON.stringify({email,name}));}
+else{if(!users[email]||users[email].password!==pass){say('Email or password is incorrect.');return}localStorage.setItem('bdcg_demo_session',JSON.stringify({email,name:users[email].name}))}
+closeAuth();updateUser()}
+function say(t){document.getElementById('authMsg').textContent=t}
+function updateUser(){let s=null;try{s=JSON.parse(localStorage.getItem('bdcg_demo_session')||'null')}catch(_){}document.getElementById('userLabel').textContent=s?'Hi, '+s.name:'';document.getElementById('loginBtn').style.display=s?'none':'';document.getElementById('signupBtn').style.display=s?'none':'';document.getElementById('logoutBtn').style.display=s?'':'none'}
+function logout(){localStorage.removeItem('bdcg_demo_session');updateUser()}
+updateUser();
+</script>
+</body></html>
